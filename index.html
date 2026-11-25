@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Kurswechsel LIVE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚓%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Gemeinsame Change-Simulation: Einführung eines KI-CRM in einem Unternehmen mit 70 Mitarbeitenden.">
+<style>
+:root{--navy:#0b2545;--blue:#1565c0;--blue-2:#1e88e5;--cyan:#03d5e9;--cyan-l:#7eeaf5;--ice:#eaf4ff;--gold:#f5a623;--ok:#1a9b6c;--bad:#d64545;--muted:#5b6b7f;--line:#dbe4ee;--card:#fff;--bg:#f4f8fc;--text:#16263a;--radius:16px;--shadow:0 6px 22px rgba(11,37,69,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;color:var(--navy);text-wrap:balance}
+h1{font-size:1.7rem}h2{font-size:1.2rem}h3{font-size:1rem}
+p{margin:.4em 0}
+.top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top b{font-size:1.05rem;letter-spacing:.02em}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
+.pill.on::before,.pill.off::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}.pill.off::before{background:var(--gold)}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+.narrow{max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px}
+.card.hl{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(3,213,233,.18),var(--shadow)}
+.card.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.card.dark h2,.card.dark h3{color:#fff}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr}
+@media(min-width:1050px){.g2{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.aside{position:sticky;top:10px}}
+.muted{color:var(--muted)}.small{font-size:.86rem}.center{text-align:center}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:11px 18px;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-2)}.btn:disabled{background:#b8c6d6;cursor:not-allowed}
+.btn.big{width:100%;font-size:1.05rem;padding:14px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.sm{padding:6px 12px;min-height:34px;font-size:.86rem}
+.btn.warn{background:var(--bad)}
+input[type=text]{font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);width:100%;min-height:44px}
+input[type=text]:focus{outline:3px solid rgba(3,213,233,.45);border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hud{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:700px){.hud{grid-template-columns:2fr 1fr 1fr 1fr}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat .l{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.stat .v{font-size:1.5rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .v small{font-size:.85rem;font-weight:600;color:var(--muted)}
+.gauge{position:relative;height:14px;background:var(--ice);border-radius:8px;margin-top:6px;overflow:visible}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .6s}
+.gauge u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--gold);left:80%}
+.gauge.ok i{background:linear-gradient(90deg,var(--ok),#49c79a)}
+.tl{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+.tl div{flex:1;min-width:92px;border-radius:12px;padding:7px 9px;background:#fff;border:1px solid var(--line);font-size:.76rem;line-height:1.25}
+.tl div b{display:block;color:var(--navy)}.tl .now{background:var(--navy);color:#fff;border-color:var(--navy)}.tl .now b{color:var(--cyan-l)}.tl .done{opacity:.55}
+.drow{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
+.drow:first-of-type{border-top:0}
+.drow .bar{height:12px;background:var(--ice);border-radius:7px;position:relative;overflow:hidden}
+.drow .bar i{position:absolute;inset:0 auto 0 0;background:var(--blue-2);border-radius:7px;transition:width .6s}
+.drow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:.72rem;font-weight:700;background:var(--ice);color:var(--blue)}
+.tag.live{background:#dff5ec;color:var(--ok)}.tag.bad{background:#fde7e7;color:var(--bad)}.tag.gold{background:#fff1d6;color:#8a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;cursor:pointer;min-height:36px}
+.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.flag{font-size:.8rem;border-radius:8px;padding:3px 9px;background:#eef2f6;color:var(--muted)}.flag.y{background:#dff5ec;color:var(--ok);font-weight:700}
+.acard{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fff}
+.acard:hover{border-color:var(--blue-2)}.acard.sel{border-color:var(--blue);background:var(--ice)}
+.acard .h{display:flex;gap:8px;align-items:baseline;justify-content:space-between;font-weight:700;color:var(--navy)}
+.acard .c{flex:none;font-size:.78rem;border-radius:6px;padding:1px 7px;background:#fff1d6;color:#8a5a00;font-weight:700}
+.acard .c.free{background:#dff5ec;color:var(--ok)}
+.acard p{font-size:.86rem;color:var(--muted);margin:.2em 0 0}
+.grp{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);font-weight:800;margin:14px 0 2px}
+.log{list-style:none;margin:0;padding:0;font-size:.9rem}
+.log li{padding:6px 0 6px 12px;border-left:3px solid var(--line);margin:4px 0}
+.log li.ev{border-color:var(--gold)}.log li.bad{border-color:var(--bad)}.log li.live{border-color:var(--ok)}.log li.act{border-color:var(--blue-2)}.log li.dept{border-color:var(--cyan)}.log li.sum{border-color:var(--navy);font-weight:700}
+.bmini{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:.86rem;margin:3px 0}
+.bmini .bar{height:9px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.bmini .bar i{display:block;height:100%;background:var(--cyan)}
+.bmini.b-hi .bar i{background:#ff8a8a}.bmini.b-mid .bar i{background:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{padding:5px 7px;text-align:left;border-bottom:1px solid var(--line)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.hi{color:var(--bad);font-weight:700}.mid{color:#8a5a00;font-weight:700}.lo{color:var(--ok);font-weight:700}
+.pl{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:.88rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#c3cedb}.dot.on{background:var(--ok)}
+.code{font-size:2.4rem;font-weight:800;letter-spacing:.18em;color:var(--navy);font-variant-numeric:tabular-nums}
+.url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:var(--ice);padding:8px 10px;border-radius:10px;word-break:break-all}
+.step{display:flex;gap:10px;align-items:center;background:var(--ice);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:700;color:var(--navy)}
+.step span{font-weight:500;color:var(--muted)}
+.quote{border-left:3px solid var(--cyan);padding-left:10px;margin:6px 0;font-style:italic}
+details{margin:0 0 14px}details>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}
+.halt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.halt .chip{border-radius:12px;padding:6px 2px;text-align:center;font-size:.76rem;line-height:1.2}
+.out{border-radius:var(--radius);padding:20px;color:#fff;margin-bottom:14px}.out.win{background:linear-gradient(120deg,var(--ok),#0f7f6b)}.out.mid{background:linear-gradient(120deg,#c98a12,#a86a00)}.out.lose{background:linear-gradient(120deg,var(--bad),#8e2b2b)}.out h1{color:#fff}
+svg text{font-family:inherit}
+footer{color:var(--muted);font-size:.78rem;text-align:center;padding:10px 16px 26px}
+@media(max-width:560px){.drow{grid-template-columns:104px 1fr 62px}h1{font-size:1.4rem}.wrap{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p>Lade …</p></div></div>
+<script src="mqtt.min.js"></script>
+<script src="engine.js"></script>
+<script>
+(function(){
+'use strict';
+const E=Engine;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const CUSTOM=P.get('broker');
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const rid=n=>{let s='';const a='abcdefghijkmnpqrstuvwxyz23456789';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s;};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+
+let mode=P.has('host')?'host':(P.get('lobby')?'player':'home');
+let lobby=(P.get('lobby')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+let S=null,client=null,conn='wait',connMsg='',me=null,seen={},lastHtml='';
+const ui={picks:[],haltung:0,live:[],key:'',sent:false,reveal:false,open:{},confirm:'',err:''};
+const base=()=> 'opkurs/v1/'+lobby;
+const joinUrl=()=>location.origin+location.pathname+'?lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):'');
+
+/* ------------------------------------------------------------ Netzwerk */
+function open(bi,onMsg,onUp,onFail){
+  const url=CUSTOM||BROKERS[bi];
+  let up=false,dead=false;
+  const c=mqtt.connect(url,{clientId:'opk_'+rid(12),clean:true,connectTimeout:8000,reconnectPeriod:0,keepalive:30});
+  const fail=()=>{if(up||dead)return;dead=true;try{c.end(true);}catch(e){}onFail();};
+  const tm=setTimeout(fail,9000);
+  c.on('connect',()=>{if(dead)return;clearTimeout(tm);if(!up){up=true;c.options.reconnectPeriod=3000;client=c;}conn='on';onUp(c);render();});
+  c.on('message',(t,p)=>{try{onMsg(t,JSON.parse(p.toString()));}catch(e){console.error(e);}});
+  c.on('close',()=>{if(up){conn='off';render();}else fail();});
+  c.on('error',()=>{if(!up)fail();});
+}
+function pub(topic,obj,retain){if(client&&client.connected)client.publish(base()+'/'+topic,JSON.stringify(obj),{qos:1,retain:!!retain});}
+
+/* --- Moderation */
+function hostStart(){
+  const fixed=!!lobby;
+  const tryB=bi=>{
+    if(fixed?bi>0:bi>=(CUSTOM?1:BROKERS.length)){conn='fail';connMsg='Keine Verbindung zum Lobby-Dienst. Prüfe die Internetverbindung oder eine Firewall und lade die Seite neu.';render();return;}
+    const b=fixed?Math.min(BROKERS.length-1,+lobby.slice(-1)||0):bi;
+    if(!fixed){lobby='';for(let i=0;i<4;i++)lobby+=ABC[Math.floor(Math.random()*ABC.length)];lobby+=b;}
+    open(b,hostMsg,c=>{
+      if(!S){S=LS.get('opk_host_'+lobby)||E.newGame(lobby);history.replaceState(null,'','?host=1&lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):''));LS.set('opk_last_host',lobby);}
+      c.subscribe([base()+'/act/+',base()+'/hb/+'],{qos:1});push();
+    },()=>tryB(bi+1));
+  };
+  tryB(0);
+  setInterval(()=>{if(S)render();},10000);
+}
+function hostMsg(topic,m){
+  const parts=topic.split('/'),pid=parts.pop(),kind=parts.pop();
+  if(!/^[a-z0-9]{8,16}$/.test(pid)||!S)return;
+  seen[pid]=Date.now();
+  if(kind==='hb'){return;}
+  if(m.t==='join'){if((S.kick||[]).indexOf(pid)>=0)return;if(!S.players[pid]&&S.order.length>=60)return;if(S.phase==='end'&&!S.players[pid])return;E.addPlayer(S,pid,String(m.name||'').trim().slice(0,24)||'Gast');}
+  else if(!S.players[pid])return;
+  else if(m.t==='ready')S.players[pid].ready=true;
+  else if(m.t==='choice')E.setChoice(S,pid,m.c||{});
+  push();
+}
+function push(){S.seq=(S.seq||0)+1;S.ts=Date.now();LS.set('opk_host_'+lobby,S);pub('state',S,true);render();}
+
+/* --- Teilnehmende */
+function playerStart(){
+  me=LS.get('opk_me_'+lobby)||{pid:rid(12),name:''};
+  const bi=Math.min(BROKERS.length-1,+lobby.slice(-1)||0);
+  open(bi,(t,m)=>{
+    if(!m||m.code!==lobby)return;
+    S=m;
+    if((S.kick||[]).indexOf(me.pid)>=0){me={pid:rid(12),name:''};LS.del('opk_me_'+lobby);}
+    else if(me.name&&!S.players[me.pid])sendJoin();
+    render();
+  },c=>{c.subscribe(base()+'/state',{qos:1});if(me.name)sendJoin();},()=>{conn='fail';connMsg='Keine Verbindung zur Lobby. Prüfe Link und Internetverbindung und lade die Seite neu.';render();});
+  setInterval(()=>{if(me&&me.name)pub('hb/'+me.pid,{t:'hb'});},20000);
+}
+function sendJoin(){pub('act/'+me.pid,{t:'join',name:me.name});}
+
+/* ------------------------------------------------------------ Bausteine */
+const lvlCls=v=>v>=65?'hi':v>=40?'mid':'lo';
+function hud(showBudget){
+  const u=E.total(S),ok=u>=E.GOAL;
+  return `<div class="hud">
+  <div class="stat"><div class="l">Nutzung von Lotse · Ziel 56 von 70 (80 %)</div><div class="v">${u} <small>von 70 · ${Math.round(u/70*100)} %</small></div><div class="gauge ${ok?'ok':''}"><i style="width:${u/70*100}%"></i><u title="Ziel 80 %"></u></div></div>
+  <div class="stat"><div class="l">Vertrauen im Haus</div><div class="v ${S.T<40?'hi':''}">${S.T}<small> / 100</small></div></div>
+  <div class="stat"><div class="l">Systemqualität</div><div class="v ${S.Q<50?'hi':''}">${S.Q}<small> / 100</small></div></div>
+  <div class="stat"><div class="l">Budget</div><div class="v">${showBudget?S.budget:'–'}<small>${showBudget?' Punkte':' (Change-Team)'}</small></div></div></div>`;
+}
+function timeline(){
+  return '<div class="tl">'+[1,2,3,4,5,6].map(r=>`<div class="${r===S.round?'now':r<S.round?'done':''}"><b>${E.RN[r].w}</b>${E.RN[r].ph}: ${E.RN[r].t}</div>`).join('')+'</div>';
+}
+function deptBars(){
+  return '<div class="card"><h2>Abteilungen</h2>'+E.ALL.map(id=>{const d=S.d[id],D=E.DEPTS[id];const dl=S.res&&S.step==='ergebnis'?S.res.by[id].d:0;
+    return `<div class="drow"><div>${D.icon} ${esc(D.kurz)}<br>${d.live?'<span class="tag live">live</span>':'<span class="tag">nicht live</span>'}</div><div class="bar"><i style="width:${d.users/D.n*100}%"></i></div><div class="n">${d.users}/${D.n}${dl?` <span class="${dl>0?'lo':'hi'}">${dl>0?'+':''}${dl}</span>`:''}</div></div>`;}).join('')+'</div>';
+}
+function flags(){
+  const f=S.f,x=(on,t)=>`<span class="flag ${on?'y':''}">${on?'✓':'○'} ${t}</span>`;
+  return '<div class="card"><h2>Rahmen und Regeln</h2><div class="chips">'+x(f.bv,'Betriebsvereinbarung')+x(f.zusage,'Zusage: keine Leistungskontrolle')+x(f.rechte,'Rollen & Rechte')+x(f.regeln,'KI-Regeln')+x(f.dsfa,'Datenschutz-Folgenabschätzung')+x(f.poki,'KI-Assistent abgesichert')+x(f.migr,'Daten bereinigt')+x(f.rollback,'Rollback-Plan')+x(f.zeit,'Übungszeit')+x(f.keyUsers>0,'Key User: '+f.keyUsers)+x(f.alt,'Altsysteme abgeschaltet')+'</div></div>';
+}
+function eventCard(){
+  if(!S.ev)return'';
+  return `<div class="card hl"><span class="tag gold">${esc(E.RN[S.round].w)} · Lage</span><h2 style="margin-top:6px">${esc(S.ev.titel)}</h2><p>${esc(S.ev.text)}</p><p class="small muted"><b>Folge:</b> ${esc(S.ev.folge)}</p></div>`;
+}
+function resultCard(){
+  const r=S.res;if(!r)return'';
+  return `<div class="card hl"><span class="tag live">${esc(E.RN[r.r].w)} · Ergebnis</span><h2 style="margin-top:6px">${r.users} von 70 nutzen Lotse ${r.delta?`(<span class="${r.delta>0?'lo':'hi'}">${r.delta>0?'+':''}${r.delta}</span>)`:''}</h2><ul class="log">${r.lines.map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')||'<li>Es wurde nichts unternommen.</li>'}</ul></div>`;
+}
+function logCard(n){
+  return `<details ${ui.open.log?'open':''} data-d="log"><summary>Logbuch</summary><ul class="log">${S.log.slice(-n).reverse().map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul></details>`;
+}
+function cast(){
+  return `<details ${ui.open.cast?'open':''} data-d="cast"><summary>Wer ist wer? (${S.order.length})</summary>`+S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role);return `<div class="pl"><span>${r?r.icon:''}</span><span><b>${esc(p.name)}</b> ${r?'· '+esc(r.titel)+' ('+esc(r.person)+')':''}</span><span></span></div>`;}).join('')+'</details>';
+}
+function chart(series,max,goal,labels){
+  const W=560,H=190,L=34,B=24,T=10,R=10,n=6;const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto">`;
+  for(let i=0;i<=n;i++)s+=`<line x1="${x(i)}" y1="${T}" x2="${x(i)}" y2="${H-B}" stroke="#e6edf5"/><text x="${x(i)}" y="${H-7}" font-size="11" text-anchor="middle" fill="#5b6b7f">${i===0?'Start':'R'+i}</text>`;
+  s+=`<text x="${L-6}" y="${y(max)+4}" font-size="11" text-anchor="end" fill="#5b6b7f">${max}</text><text x="${L-6}" y="${y(0)+4}" font-size="11" text-anchor="end" fill="#5b6b7f">0</text>`;
+  if(goal)s+=`<line x1="${L}" y1="${y(goal)}" x2="${W-R}" y2="${y(goal)}" stroke="#f5a623" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R}" y="${y(goal)-5}" font-size="11" text-anchor="end" fill="#8a5a00">Ziel ${goal}</text>`;
+  series.forEach(se=>{const pts=se.v.map((v,i)=>v==null?null:[x(i+se.off),y(v)]).filter(Boolean);if(!pts.length)return;s+=`<polyline fill="none" stroke="${se.c}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${se.c}"/>`).join('');});
+  return s+'</svg>'+(labels?`<p class="small muted">${labels}</p>`:'');
+}
+function scenario(){
+  return `<div class="card"><h2>Die Ausgangslage</h2>
+  <p>Die <b>Hafenstern Gebäudetechnik GmbH</b> plant und baut Heizungs- und Klimaanlagen. 70 Menschen arbeiten hier. Kundendaten liegen in zwölf Excel-Listen, in Postfächern und in Köpfen.</p>
+  <p>Ein kleines Team hat in den letzten Wochen einen MVP gebaut: <b>„Lotse“</b>, ein CRM mit KI-Assistent, der Kundenmails und Angebotstexte vorschlägt. Die Geschäftsführung hat entschieden: <b>In zwölf Wochen sollen mindestens 80 % der Belegschaft (56 von 70) wirklich mit Lotse arbeiten.</b></p>
+  <table><tr><th>Abteilung</th><th class="num">Personen</th></tr>${E.ALL.map(id=>`<tr><td>${E.DEPTS[id].icon} ${esc(E.DEPTS[id].name)}</td><td class="num">${E.DEPTS[id].n}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>So läuft eine Runde</h2>
+  <p><b>1. Lage:</b> Ein Ereignis trifft die Firma. Ihr sprecht darüber, jede Person in ihrer Rolle.</p>
+  <p><b>2. Aktion:</b> Alle entscheiden verdeckt in der App. Das Change-Team wählt Maßnahmen und teilt sich ein knappes Budget. Die Mitarbeitenden wählen, wie sie sich verhalten.</p>
+  <p><b>3. Ergebnis:</b> Die Simulation zeigt, wer Lotse jetzt nutzt und was die Entscheidungen bewirkt haben.</p>
+  <p class="muted small">Hinter jedem Widerstand steckt eine von vier Ursachen: Nicht-Wissen, Nicht-Können, Nicht-Wollen oder Nicht-Dürfen. Eine Maßnahme wirkt nur, wenn sie zur Ursache passt. Die Ursachen sind verdeckt. Wer sie finden will, muss fragen und zuhören.</p></div>`;
+}
+function roleCard(p,full){
+  const r=E.getRole(p.role);if(!r)return'';
+  let h=`<div class="card dark"><span class="pill">Deine Rolle · nur für dich</span><h2 style="margin-top:8px">${r.icon} ${esc(r.titel)}</h2><p><b>${esc(r.person)}</b> · ${esc(E.DEPTS[r.dept].name)}</p><p>${esc(r.wer)}</p>`;
+  if(r.team==='change'){
+    h+=`<h3>Dein Auftrag</h3><p>${esc(r.auftrag)}</p><p class="small"><b>Merke:</b> ${esc(r.tipp)}</p>`;
+    if(p.extra&&p.extra.length)h+=`<p class="small"><b>Du vertrittst zusätzlich:</b> ${p.extra.map(x=>esc(E.ROLES[x].titel)).join(', ')}. Deren Maßnahmen stehen dir zur Verfügung.</p>`;
+    h+=`<p class="small">Du hast pro Runde <b>${p.slots} ${p.slots>1?'Maßnahmen':'Maßnahme'}</b>. Das Budget teilt ihr euch im Change-Team.</p>`;
+  }else{
+    h+=`<h3>Dein eigentliches Problem (verdeckt): ${E.BN[r.bar]}</h3><p>${esc(r.problem)}</p><h3>So klingst du</h3>${r.saetze.map(s=>`<p class="quote">${esc(s)}</p>`).join('')}<p class="small"><b>Regel:</b> Nenne dein Problem nie beim Namen („Ich will nicht“). Rede so, wie deine Rolle reden würde. Das Change-Team muss selbst darauf kommen. Wenn sie gezielt fragen, antworte ehrlich in deiner Rolle.</p><h3>Wann du an Bord gehst</h3><p>${esc(r.bord)}</p>`;
+  }
+  if(full)h+=`<h3>Deine persönlichen Ziele</h3>${r.ziele.map(z=>`<p class="small">◎ ${esc(z.t)}</p>`).join('')}`;
+  return h+'</div>';
+}
+function briefCard(pid){
+  const b=E.brief(S,pid),p=S.players[pid],r=E.getRole(p.role);if(!b)return'';
+  if(r.team==='change')return `<div class="card dark"><span class="pill">Dein Auftrag in dieser Runde</span><p style="margin-top:8px">${esc(b.text)}</p></div>`;
+  const d=S.d[r.dept];
+  return `<div class="card dark"><span class="pill">Dein Auftrag in dieser Runde · nur für dich</span><h2 style="margin-top:8px">Deine Haltung: ${esc(b.stufe)}</h2><p>${esc(b.text)}</p>${b.live?`<p class="small">${esc(b.live)}</p>`:''}
+  <h3 style="margin-top:10px">Hürden in deiner Abteilung</h3>${E.BK.map(k=>`<div class="bmini b-${lvlCls(d.b[k])}"><span>${k===r.bar?'<b>'+E.BN[k]+'</b>':E.BN[k]}</span><span class="bar"><i style="width:${d.b[k]}%"></i></span><span>${d.b[k]}</span></div>`).join('')}
+  <p class="small">Fett markiert ist dein eigenes Anliegen. Passende Haltung in der App: ${esc(b.haltung)}.</p></div>`;
+}
+function insights(){
+  return `<div class="card"><h2>Erkenntnisse des Change-Teams</h2>${S.ins.length?'<ul class="log">'+S.ins.slice().reverse().slice(0,12).map(i=>`<li class="act"><span class="tag">R${i.r}</span> ${esc(i.txt)}</li>`).join('')+'</ul>':'<p class="muted small">Noch keine. Erkenntnisse entstehen durch Kaffee-Runden, Interviews, Puls-Checks und wenn Mitarbeitende ihr Anliegen offiziell ansprechen. Vieles erfahrt ihr schneller im direkten Gespräch.</p>'}</div>`;
+}
+const GRP={CT:'Für alle im Change-Team',CL:'Change-Lead',GF:'Geschäftsführung',IT:'IT',PO:'Product Owner',HR:'Personalentwicklung',DSB:'Datenschutz',BR:'Betriebsrat',DEPT:'Dein Verhalten in dieser Runde',LEAD:'Als Leitung deiner Abteilung'};
+const HALT=['','Ablehnung','Skepsis','Abwarten','Offenheit','Überzeugung'];
+function actionPanel(pid){
+  const p=S.players[pid],r=E.getRole(p.role),av=E.available(S,p),isCT=r.team==='change';
+  const done=S.choices[pid]&&S.choices[pid].done;
+  const cost=ui.picks.reduce((s,x)=>s+E.A[x.a].c,0);
+  let h=`<div class="card hl"><h2>Deine Entscheidung</h2>`;
+  if(isCT)h+=`<p class="small muted">Wähle ${p.slots>1?'bis zu '+p.slots+' Maßnahmen':'eine Maßnahme'}. Gemeinsames Budget: <b>${S.budget}</b> Punkte${cost?', deine Auswahl kostet <b>'+cost+'</b>':''}. Sprecht euch ab: Wenn das Budget nicht reicht, verfällt die Maßnahme.</p>`;
+  else h+=`<p class="small muted">Wähle, wie du dich in dieser Runde verhältst, und gib deine Haltung an.</p>`;
+  let last='';
+  ['CL','GF','IT','PO','HR','DSB','BR','CT','LEAD','DEPT'].forEach(g=>{
+    av.filter(a=>E.A[a].r===g).forEach(a=>{const A=E.A[a],sel=ui.picks.find(x=>x.a===a);
+      if(g!==last){h+=`<div class="grp">${GRP[g]}</div>`;last=g;}
+      h+=`<div class="acard ${sel?'sel':''}" data-a="pick" data-v="${a}"><div class="h"><span>${sel?'☑':'☐'} ${esc(A.n)}</span>${isCT?`<span class="c ${A.c?'':'free'}">${A.c?A.c+' Punkte':'kostenlos'}</span>`:''}</div><p>${esc(A.d)}</p>`;
+      if(sel&&A.tg)h+=`<div class="chips" style="margin-top:8px">${E.OPS.filter(id=>isCT||id!==r.dept).map(id=>`<button class="chip ${sel.t===id?'sel':''}" data-a="tgt" data-v="${a}|${id}">${E.DEPTS[id].icon} ${esc(E.DEPTS[id].kurz)}</button>`).join('')}</div>`;
+      h+='</div>';});
+  });
+  if(p.acts.indexOf('CL')>=0&&S.round>=3){
+    const nl=E.OPS.filter(id=>!S.d[id].live),cap=14+8*S.f.keyUsers;
+    h+=`<div class="grp">Live-Schaltung (deine Entscheidung als Change-Lead)</div><p class="small muted">Welche Abteilungen gehen in dieser Runde live? Support-Kapazität ohne Hypercare: <b>${cap}</b> Personen pro Runde (Hypercare: +20). Wer mehr live schaltet, überlastet den Support.</p>`;
+    h+=nl.length?`<div class="chips">${nl.map(id=>`<button class="chip ${ui.live.indexOf(id)>=0?'sel':''}" data-a="live" data-v="${id}">${E.DEPTS[id].icon} ${esc(E.DEPTS[id].kurz)} (${E.DEPTS[id].n})</button>`).join('')}</div><p class="small">Ausgewählt: <b>${ui.live.reduce((s,id)=>s+E.DEPTS[id].n,0)}</b> Personen</p>`:'<p class="small">Alle Abteilungen sind live.</p>';
+  }
+  if(!isCT)h+=`<div class="grp">Deine Haltung zu Lotse in dieser Runde</div><div class="halt">${[1,2,3,4,5].map(i=>`<button class="chip ${ui.haltung===i?'sel':''}" data-a="halt" data-v="${i}"><b>${i}</b><br>${HALT[i]}</button>`).join('')}</div>`;
+  if(ui.err)h+=`<p class="hi small">${esc(ui.err)}</p>`;
+  h+=`<p style="margin-top:14px"><button class="btn big" data-a="send">${done?'Entscheidung ändern und erneut abgeben':'Entscheidung abgeben'}</button></p>`;
+  if(done)h+=`<p class="lo center">✓ Abgegeben. Du kannst bis zur Auswertung noch ändern.</p>`;
+  return h+'</div>';
+}
+function endCards(pid){
+  const o=E.outcome(S);
+  let h=`<div class="out ${o.k}"><h1>${esc(o.titel)}</h1><p>${esc(o.text)}</p></div>`;
+  if(pid){const p=S.players[pid],g=E.goals(S,pid),r=E.getRole(p.role);
+    h+=`<div class="card"><h2>${r.icon} Deine persönliche Bilanz als ${esc(r.titel)}</h2>${g.map(z=>`<p>${z.ok?'<span class="lo">✓ erreicht</span>':'<span class="hi">✗ verfehlt</span>'} · ${esc(z.t)}</p>`).join('')}</div>`;}
+  h+=`<div class="card"><h2>Nutzung über die zwölf Wochen</h2>${chart([{v:[0].concat(S.hist.map(x=>x.users)),off:0,c:'#1565c0'}],70,56)}</div>`;
+  if(S.hist.some(x=>x.halt!=null))h+=`<div class="card"><h2>Eure Veränderungskurve</h2>${chart([{v:S.hist.map(x=>x.halt),off:1,c:'#03b5c9'}],5,0,'Durchschnittliche Haltung aller Mitarbeitenden-Rollen je Runde (1 Ablehnung bis 5 Überzeugung). Vergleicht den Verlauf mit der Veränderungskurve aus Mission 1.')}</div>`;
+  h+=`<div class="card"><h2>Auflösung: die verdeckten Hürden</h2><p class="small muted">Startwert → Endwert. Rot ab 65, gelb ab 40.</p><div style="overflow-x:auto"><table><tr><th>Abteilung</th>${E.BK.map(k=>`<th class="num">${E.BN[k]}</th>`).join('')}<th class="num">Nutzung</th></tr>${E.OPS.map(id=>{const D=E.DEPTS[id],d=S.d[id];return `<tr><td>${D.icon} ${esc(D.kurz)}${S.f.overrun[id]?' <span class="tag bad">überrollt</span>':''}</td>${E.BK.map((k,i)=>`<td class="num"><span class="${lvlCls(D.b[i])}">${D.b[i]}</span> → <span class="${lvlCls(d.b[k])}">${d.b[k]}</span></td>`).join('')}<td class="num">${d.users}/${D.n}</td></tr>`;}).join('')}</table></div></div>`;
+  const used=Object.keys(S.used).map(k=>{const [a,t]=k.split(':');return {a,t,n:S.used[k]};}).filter(x=>['DEPT','LEAD'].indexOf(E.A[x.a].r)<0);
+  h+=`<div class="card"><h2>Maßnahmen-Protokoll des Change-Teams</h2>${used.length?'<div class="chips">'+used.map(x=>`<span class="flag y">${esc(E.A[x.a].n)}${x.t?' · '+esc(E.DEPTS[x.t].kurz):''}${x.n>1?' ×'+x.n:''}</span>`).join('')+'</div>':'<p class="muted">Keine Maßnahmen.</p>'}<p class="small muted" style="margin-top:8px">Übrig gebliebenes Budget: ${S.budget} Punkte · Vertrauen: ${S.T} · Systemqualität: ${S.Q}</p></div>`;
+  h+=`<div class="card"><h2>Fragen für den Rückblick</h2><p>1. An welcher Stelle hat eine Maßnahme <b>nicht zur Ursache gepasst</b>? Woran hättet ihr es merken können?</p><p>2. Mitarbeitende: Wann habt ihr euch <b>gehört gefühlt</b>, wann überrollt?</p><p>3. Change-Team: Was habt ihr <b>durch Fragen erfahren</b>, was nur durch die App?</p><p>4. Welche Entscheidung zur <b>Live-Schaltung</b> würdet ihr heute anders treffen?</p><p>5. Was davon gilt für die Einführung <b>eures eigenen MVP</b>?</p></div>`;
+  return h;
+}
+
+/* ------------------------------------------------------------ Ansichten */
+function top(sub){
+  const c=conn==='on'?'<span class="pill on">verbunden</span>':conn==='off'?'<span class="pill off">Verbindung getrennt, verbinde neu …</span>':conn==='fail'?'<span class="pill off">keine Verbindung</span>':'<span class="pill off">verbinde …</span>';
+  return `<div class="top"><b>⚓ Operation Kurswechsel LIVE</b>${sub?`<span class="pill">${sub}</span>`:''}<span class="sp"></span>${mode==='home'?'':c}</div>`;
+}
+const FOOT='<footer>Die Lobby läuft ohne Anmeldung über einen öffentlichen Nachrichtendienst. Bitte nur Vornamen oder Spitznamen eingeben und keine vertraulichen Inhalte.</footer>';
+function viewHome(){
+  const last=LS.get('opk_last_host');
+  return top()+`<div class="wrap narrow"><div class="card"><h1>Ein KI-CRM für 70 Menschen. Zwölf Wochen. 80 % Nutzung.</h1><p>Gemeinsame Change-Simulation für Live-Sessions. Jede Person übernimmt eine Rolle bei der Hafenstern Gebäudetechnik GmbH und erlebt die Einführung von innen: als Change-Team oder als Belegschaft mit eigenen Sorgen.</p></div>
+  <div class="card"><h2>Lobby beitreten</h2><p class="small muted">Gib den Code ein, den die Moderation zeigt.</p><div class="row"><input type="text" id="code" placeholder="z. B. KXQF0" maxlength="6" style="flex:1;text-transform:uppercase" autocomplete="off"><button class="btn" data-a="gojoin">Beitreten</button></div></div>
+  <div class="card"><h2>Lobby eröffnen (Moderation)</h2><p class="small muted">Du bekommst einen Link für die Teilnehmenden und steuerst die Runden. Diesen Bildschirm teilst du in der Live-Session.</p><div class="row"><button class="btn" data-a="gohost">Neue Lobby eröffnen</button>${last&&LS.get('opk_host_'+last)?`<button class="btn ghost" data-a="resume" data-v="${esc(last)}">Lobby ${esc(last)} fortsetzen</button>`:''}</div></div></div>`+FOOT;
+}
+function modNote(){
+  if(S.phase!=='play')return'';const m=E.MOD[S.round];if(!m)return'';
+  return `<div class="card"><h3>Moderationshinweis</h3><p class="small">${esc(m[S.step]||'')}</p></div>`;
+}
+function hostControls(){
+  const n=S.order.length,sub=S.order.filter(pid=>S.choices[pid]&&S.choices[pid].done).length,rdy=S.order.filter(pid=>S.players[pid].ready).length;
+  let b='';
+  if(S.phase==='lobby')b=`<button class="btn big" data-a="h_start" ${n<1?'disabled':''}>Rollen verteilen (${n} ${n===1?'Person':'Personen'})</button><p class="small muted">Sinnvoll ab 4, ideal mit 8 bis 24 Personen. Wer später kommt, erhält eine Mitarbeitenden-Rolle.</p>`;
+  else if(S.phase==='brief')b=`<button class="btn big" data-a="h_round">Woche 1 starten</button><p class="small muted">${rdy} von ${n} haben ihre Rolle gelesen.</p>`;
+  else if(S.phase==='play'&&S.step==='lage')b=`<button class="btn big" data-a="h_aktion">Aktionsphase öffnen</button><p class="small muted">Vorher: Lage vorlesen und in den Rollen diskutieren lassen (5 bis 8 Minuten).</p>`;
+  else if(S.phase==='play'&&S.step==='aktion')b=`<button class="btn big" data-a="h_resolve">Runde auswerten (${sub} von ${n} abgegeben)</button><p class="small muted">Wer nicht abgibt, unternimmt in dieser Runde nichts.</p>`;
+  else if(S.phase==='play'&&S.step==='ergebnis')b=S.round<E.ROUNDS?`<button class="btn big" data-a="h_round">Weiter zu ${E.RN[S.round+1].w}</button>`:`<button class="btn big" data-a="h_end">Zur Auflösung</button>`;
+  else if(S.phase==='end')b=`<button class="btn big ghost" data-a="h_again">${ui.confirm==='again'?'Wirklich? Erneut klicken':'Neue Partie mit denselben Personen'}</button>`;
+  return `<div class="card hl"><h3>Steuerung</h3>${b}</div>`;
+}
+function hostPlayers(){
+  const now=Date.now();
+  return `<div class="card"><h3>Teilnehmende (${S.order.length})</h3>${S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role),on=now-(seen[pid]||0)<50000;
+    const st=S.phase==='brief'?(p.ready?'<span class="tag live">bereit</span>':'<span class="tag">liest</span>'):S.phase==='play'&&S.step==='aktion'?(S.choices[pid]&&S.choices[pid].done?'<span class="tag live">✓</span>':'<span class="tag">offen</span>'):S.phase==='lobby'?`<button class="btn sm ghost" data-a="h_kick" data-v="${pid}">entfernen</button>`:'';
+    return `<div class="pl"><span class="dot ${on?'on':''}" title="${on?'online':'nicht erreichbar'}"></span><span><b>${esc(p.name)}</b>${r?'<br><span class="muted">'+r.icon+' '+esc(r.titel)+'</span>':''}</span>${st}</div>`;}).join('')||'<p class="muted small">Noch niemand da.</p>'}</div>`;
+}
+function hostSecret(){
+  if(S.phase==='lobby'||S.phase==='end')return'';
+  let h=`<div class="card"><h3>Verdeckte Sicht</h3><button class="btn sm ghost" data-a="h_reveal">${ui.reveal?'Verbergen':'Hürden anzeigen (nicht mitteilen)'}</button>`;
+  if(ui.reveal)h+=`<table style="margin-top:8px"><tr><th></th><th class="num">Wi</th><th class="num">Kö</th><th class="num">Wo</th><th class="num">Dü</th><th class="num">Ziel</th></tr>${E.OPS.map(id=>{const d=S.d[id];return `<tr><td>${esc(E.DEPTS[id].kurz)}</td>${E.BK.map(k=>`<td class="num ${lvlCls(d.b[k])}">${d.b[k]}</td>`).join('')}<td class="num">${E.target(S,id)}/${E.DEPTS[id].n}</td></tr>`;}).join('')}</table><p class="small muted">Wi Nicht-Wissen · Kö Nicht-Können · Wo Nicht-Wollen · Dü Nicht-Dürfen. „Ziel“: so viele würden Lotse nutzen, wenn die Abteilung live ist.</p>`;
+  return h+'</div>';
+}
+function viewHost(){
+  if(conn==='fail')return top('Moderation')+`<div class="wrap narrow"><div class="card"><h2>Keine Verbindung</h2><p>${esc(connMsg)}</p></div></div>`;
+  if(!S)return top('Moderation')+'<div class="wrap narrow"><div class="card"><p>Lobby wird eröffnet …</p></div></div>';
+  let main='';
+  if(S.phase==='lobby')main=`<div class="card center"><h2>Jetzt beitreten</h2><p class="url">${esc(joinUrl())}</p><p class="muted small">oder auf der Startseite den Code eingeben:</p><div class="code">${esc(lobby)}</div><p><button class="btn ghost sm" data-a="copy">Link kopieren</button></p></div>`+scenario();
+  else if(S.phase==='brief')main=`<div class="step">Vorbereitung <span>Alle lesen jetzt ihre persönliche Rollenkarte auf dem eigenen Gerät.</span></div>`+scenario();
+  else if(S.phase==='play')main=timeline()+hud(true)+`<div class="step">${S.step==='lage'?'1 · Lage <span>Vorlesen, dann in den Rollen diskutieren.</span>':S.step==='aktion'?'2 · Aktion <span>Alle entscheiden verdeckt auf ihrem Gerät.</span>':'3 · Ergebnis <span>Was haben die Entscheidungen bewirkt?</span>'}</div>`+(S.step==='ergebnis'?resultCard():eventCard())+deptBars()+flags()+logCard(30);
+  else main=endCards(null);
+  const side=hostControls()+modNote()+hostPlayers()+hostSecret()+(S.phase!=='lobby'?`<div class="card"><h3>Lobby ${esc(lobby)}</h3><p class="url small">${esc(joinUrl())}</p><p><button class="btn sm ghost" data-a="copy">Link kopieren</button> <button class="btn sm warn" data-a="h_reset">${ui.confirm==='reset'?'Wirklich alles löschen?':'Lobby zurücksetzen'}</button></p></div>`:'');
+  return top('Moderation · Lobby '+esc(lobby))+`<div class="wrap"><div class="grid g2"><div>${main}</div><div class="aside">${side}</div></div></div>`+FOOT;
+}
+function viewPlayer(){
+  if(conn==='fail')return top()+`<div class="wrap narrow"><div class="card"><h2>Keine Verbindung</h2><p>${esc(connMsg)}</p></div></div>`;
+  const joined=S&&me&&S.players[me.pid];
+  if(!joined){
+    if(me&&me.name&&(!S||S.phase!=='end'))return top('Lobby '+esc(lobby))+'<div class="wrap narrow"><div class="card"><p>Trete der Lobby bei … Falls nichts passiert: Hat die Moderation die Lobby geöffnet?</p></div></div>';
+    if(S&&S.phase==='end')return top('Lobby '+esc(lobby))+`<div class="wrap narrow"><div class="card"><p>Diese Partie ist bereits beendet.</p></div>${endCards(null)}</div>`;
+    return top('Lobby '+esc(lobby))+`<div class="wrap narrow"><div class="card"><h1>Willkommen an Bord</h1><p>Du nimmst gleich an einer gemeinsamen Change-Simulation teil und bekommst eine eigene Rolle.</p><p class="small muted">Wie sollen dich die anderen nennen? Vorname oder Spitzname genügt.</p><div class="row"><input type="text" id="nm" maxlength="24" placeholder="Dein Name" style="flex:1" autocomplete="off"><button class="btn" data-a="join">Beitreten</button></div>${!S?'<p class="small muted">Warte auf die Lobby … Falls nichts passiert: Hat die Moderation die Lobby geöffnet?</p>':''}</div></div>`+FOOT;
+  }
+  const p=S.players[me.pid],r=E.getRole(p.role);
+  const sub=esc(p.name)+(r?' · '+esc(r.titel):'');
+  if(S.phase==='lobby')return top(sub)+`<div class="wrap narrow"><div class="card center"><h1>Du bist drin, ${esc(p.name)}.</h1><p>Sobald alle da sind, verteilt die Moderation die Rollen.</p><p class="muted">${S.order.length} ${S.order.length===1?'Person':'Personen'} in der Lobby</p><div class="chips" style="justify-content:center">${S.order.map(pid=>`<span class="flag y">${esc(S.players[pid].name)}</span>`).join('')}</div></div>${scenario()}</div>`+FOOT;
+  if(S.phase==='brief')return top(sub)+`<div class="wrap narrow">${roleCard(p,true)}<div class="card center">${p.ready?'<p class="lo">✓ Bereit. Gleich geht es los.</p>':'<button class="btn big" data-a="ready">Rolle gelesen, ich bin bereit</button>'}</div>${scenario()}${cast()}</div>`+FOOT;
+  if(S.phase==='end')return top(sub)+`<div class="wrap narrow">${endCards(me.pid)}${roleCard(p,true)}</div>`+FOOT;
+  const isCT=r.team==='change';
+  let h=top(sub)+'<div class="wrap narrow">'+timeline()+hud(isCT);
+  if(S.step==='lage')h+=`<div class="step">1 · Lage <span>Hört zu und sprecht miteinander, jede Person in ihrer Rolle.</span></div>`+eventCard()+briefCard(me.pid);
+  else if(S.step==='aktion')h+=`<div class="step">2 · Aktion <span>Entscheide jetzt verdeckt.</span></div>`+actionPanel(me.pid)+briefCard(me.pid);
+  else h+=`<div class="step">3 · Ergebnis <span>Das haben eure Entscheidungen bewirkt.</span></div>`+resultCard()+briefCard(me.pid);
+  if(isCT)h+=insights();
+  h+=deptBars()+flags();
+  h+=`<details ${ui.open.role?'open':''} data-d="role"><summary>Meine Rollenkarte</summary>${roleCard(p,true)}</details>`+cast()+logCard(25);
+  return h+'</div>'+FOOT;
+}
+function render(){
+  if(S){const k=S.round+'|'+S.step+'|'+S.phase;if(k!==ui.key){ui.key=k;ui.picks=[];ui.live=[];ui.err='';ui.confirm='';}}
+  const html=mode==='home'?viewHome():mode==='host'?viewHost():viewPlayer();
+  if(html===lastHtml)return;lastHtml=html;
+  const a=document.activeElement,foc=a&&a.id,keep=Array.from(document.querySelectorAll('input[id]')).map(i=>[i.id,i.value]);
+  document.getElementById('app').innerHTML=html;
+  keep.forEach(k=>{const el=document.getElementById(k[0]);if(el)el.value=k[1];});
+  if(foc){const el=document.getElementById(foc);if(el)el.focus();}
+}
+
+/* ------------------------------------------------------------ Bedienung */
+const H={
+  gohost(){location.search='?host=1';},
+  resume(v){location.search='?host=1&lobby='+v;},
+  gojoin(){const v=(document.getElementById('code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length>=5)location.search='?lobby='+v;},
+  join(){const v=(document.getElementById('nm').value||'').trim().slice(0,24);if(!v)return;me.name=v;LS.set('opk_me_'+lobby,me);sendJoin();render();},
+  ready(){pub('act/'+me.pid,{t:'ready'});},
+  pick(a){const p=S.players[me.pid],i=ui.picks.findIndex(x=>x.a===a);ui.err='';
+    if(i>=0)ui.picks.splice(i,1);else{if(ui.picks.length>=p.slots)ui.picks.shift();ui.picks.push({a,t:null});}},
+  tgt(v){const [a,t]=v.split('|');const x=ui.picks.find(x=>x.a===a);if(x)x.t=t;ui.err='';},
+  live(id){const i=ui.live.indexOf(id);if(i>=0)ui.live.splice(i,1);else ui.live.push(id);},
+  halt(v){ui.haltung=+v;ui.err='';},
+  send(){const p=S.players[me.pid],r=E.getRole(p.role);
+    if(ui.picks.some(x=>E.A[x.a].tg&&!x.t)){ui.err='Bitte wähle für die Maßnahme noch eine Abteilung.';return;}
+    if(r.team==='dept'&&!ui.picks.length){ui.err='Bitte wähle ein Verhalten.';return;}
+    if(r.team==='dept'&&!ui.haltung){ui.err='Bitte gib noch deine Haltung an (1 bis 5).';return;}
+    pub('act/'+me.pid,{t:'choice',c:{picks:ui.picks,haltung:ui.haltung,live:ui.live}});ui.err='';},
+  copy(){if(navigator.clipboard)navigator.clipboard.writeText(joinUrl());},
+  h_start(){E.startGame(S);push();},
+  h_round(){E.startRound(S);push();},
+  h_aktion(){S.step='aktion';push();},
+  h_resolve(){E.resolveRound(S);push();},
+  h_end(){S.phase='end';push();},
+  h_reveal(){ui.reveal=!ui.reveal;},
+  h_kick(pid){E.removePlayer(S,pid);S.kick=(S.kick||[]).concat(pid);push();},
+  h_reset(){if(ui.confirm!=='reset'){ui.confirm='reset';return;}S=E.newGame(lobby);ui.confirm='';push();},
+  h_again(){if(ui.confirm!=='again'){ui.confirm='again';return;}const old=S;S=E.newGame(lobby);old.order.forEach(pid=>E.addPlayer(S,pid,old.players[pid].name));ui.confirm='';push();}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;if(a==='tgt'||a==='live'||a==='halt')e.stopPropagation();if(H[a]){H[a](el.dataset.v);render();}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.d)ui.open[d.dataset.d]=d.open;},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nm'){H.join();render();}if(e.target.id==='code')H.gojoin();});
+
+if(typeof mqtt==='undefined'){document.getElementById('app').innerHTML='<div class="wrap"><div class="card"><h2>Datei fehlt</h2><p>mqtt.min.js wurde nicht geladen. Bitte alle Dateien gemeinsam hochladen.</p></div></div>';}
+else{render();if(mode==='host')hostStart();if(mode==='player')playerStart();}
+window.__opk={get S(){return S;},ui};
+})();
+</script>
+</body>
+</html>
