@@ -16,8 +16,8 @@
   const CDN = ['https://cdn.jsdelivr.net/npm/babylonjs@' + VERSION + '/babylon.js', 'https://cdn.babylonjs.com/v' + VERSION + '/babylon.js', 'https://cdn.babylonjs.com/babylon.js'];
   const BK = ['W', 'K', 'O', 'D'];
   const BN = { W: 'Nicht-Wissen', K: 'Nicht-Können', O: 'Nicht-Wollen', D: 'Nicht-Dürfen' };
-  const BUB = { W: { t: 'Warum?', c: '#1565c0' }, K: { t: 'Wie?', c: '#d98200' }, O: { t: 'Will nicht', c: '#c62828' }, D: { t: 'Darf nicht', c: '#6a3fb5' }, X: { t: '…', c: '#6b7785' } };
-  const BIDX = { W: 0, K: 1, O: 2, D: 3, X: 4 };
+  const BUB = { W: { t: 'Warum?', c: '#1565c0' }, K: { t: 'Wie?', c: '#d98200' }, O: { t: 'Will nicht', c: '#c62828' }, D: { t: 'Darf nicht', c: '#6a3fb5' }, X: { t: '…', c: '#6b7785' }, A: { t: '!', c: '#8e1b14' }, J: { t: '✓', c: '#1a9b6c' }, S: { t: '· · ·', c: '#33455c' }, H: { t: 'Aha!', c: '#0e8fa3' } };
+  const CELLS = ['W', 'K', 'O', 'D', 'X', 'A', 'J', 'S', 'H'], BIDX = {}; CELLS.forEach((k, i) => { BIDX[k] = i; });
   let loading = null;
 
   function load() {
@@ -52,16 +52,17 @@
   // Welche Art Szene ist eine Maßnahme? (nur für Symbol und Ton der Einblendung)
   function kind(id, name) {
     const s = (id + ' ' + name).toLowerCase();
-    if (/druck|pflicht/.test(s)) return { i: '⚠️', bad: 1 };
-    if (/stop|einspruch/.test(s)) return { i: '✋', bad: 1 };
-    if (/schutz|erst das|erst die/.test(s)) return { i: '🛑', bad: 1 };
-    if (/zusage|regel|richtlinie|dsfa|check|beschluss|unterschr|_bv|vereinbar|rechte|sparsam|offline/.test(s)) return { i: '📜' };
-    if (/gespr|mitanp|unterwegs|schicht|zuhör|umfrage|zettel|kasten|sorgen|puls/.test(s)) return { i: '👂' };
-    if (/train|üben|tandem|probe|pat:|pate|key|kärtchen|karten|magnet|unterweis|sprechstunde|hypercare|lernkarten/.test(s)) return { i: '🎓' };
-    if (/dank|fest|erfolg|vorbild|vorleben|kilos|anerkenn/.test(s)) return { i: '🎉' };
-    if (/warum|komm|erklär|inform|dahinter|demo|vorführ|werkstatt|workshop|offenes|sprachen|empfehl|townhall|ansage/.test(s)) return { i: '📣' };
-    if (/stiftung|förder|budget|stunden|fahrtkosten|zeit/.test(s)) return { i: '💶' };
-    return { i: '🛠️' };
+    if (/druck|pflicht/.test(s)) return { i: '⚠️', bad: 1, typ: 'druck' };
+    if (/stop|einspruch/.test(s)) return { i: '✋', bad: 1, typ: 'stop' };
+    if (/l_schutz|schützen|erst das|erst die/.test(s)) return { i: '🛑', bad: 1, typ: 'schutz' };
+    if (/vorbild|vorleb|probiere|gehe voran|l_vor/.test(s)) return { i: '🙌', typ: 'vorbild' };
+    if (/stiftung|förder|budget|pauschale|fahrtkosten|übungszeit|zeit freigeben/.test(s)) return { i: '💶', typ: 'geld' };
+    if (/zusage|regel|richtlinie|dsfa|check|beschluss|unterschr|_bv|vereinbar|rechte|folgenabsch/.test(s)) return { i: '📜', typ: 'regel' };
+    if (/gespr|mitanp|unterwegs|schicht|zuhör|umfrage|zettel|kasten|sorgen|puls/.test(s)) return { i: '👂', typ: 'hoeren' };
+    if (/train|üben|tandem|probe|pat:|pate|key|kärtchen|karten|magnet|unterweis|sprechstunde|hypercare|lernkarten/.test(s)) return { i: '🎓', typ: 'lernen' };
+    if (/dank|fest|erfolg|kilos|anerkenn/.test(s)) return { i: '🎉', typ: 'feier' };
+    if (/warum|komm|erklär|inform|dahinter|demo|vorführ|zeigen|werkstatt|workshop|offenes|offenlegen|sprachen|empfehl|townhall|ansage/.test(s)) return { i: '📣', typ: 'reden' };
+    return { i: '🛠️', typ: 'technik' };
   }
 
   function create(host, opts) {
@@ -280,8 +281,8 @@
       const SKIN = ['#f2cfb3', '#e6b796', '#c98f67', '#9a6748', '#f5d9c2', '#b97f58'].map(C3), HAIR = ['#2a1f1a', '#5a3b25', '#8a6a3d', '#c9c2b8', '#1b1b1f', '#a14a2a', '#e3e0da'].map(C3);
 
       // Sprechblasen
-      const sheet = document.createElement('canvas'); sheet.width = 256 * 5; sheet.height = 128; const sc = sheet.getContext('2d');
-      ['W', 'K', 'O', 'D', 'X'].forEach((b, i) => {
+      const sheet = document.createElement('canvas'); sheet.width = 256 * CELLS.length; sheet.height = 128; const sc = sheet.getContext('2d');
+      CELLS.forEach((b, i) => {
         const x = i * 256; sc.fillStyle = BUB[b].c; sc.beginPath(); const rr = 34; sc.moveTo(x + 14 + rr, 8); sc.arcTo(x + 242, 8, x + 242, 96, rr); sc.arcTo(x + 242, 96, x + 14, 96, rr); sc.lineTo(x + 150, 96); sc.lineTo(x + 128, 124); sc.lineTo(x + 112, 96); sc.arcTo(x + 14, 96, x + 14, 8, rr); sc.arcTo(x + 14, 8, x + 242, 8, rr); sc.closePath(); sc.fill();
         sc.lineWidth = 6; sc.strokeStyle = '#fff'; sc.stroke(); sc.fillStyle = '#fff'; sc.textAlign = 'center'; sc.textBaseline = 'middle'; sc.font = '800 ' + (BUB[b].t.length > 7 ? 40 : 52) + 'px system-ui,Segoe UI,Arial,sans-serif'; sc.fillText(BUB[b].t, x + 128, 54);
       });
@@ -335,12 +336,35 @@
       // Wirkungsringe
       for (let i = 0; i < 4; i++) { const d = own(B.MeshBuilder.CreateDisc('pulse' + i, { radius: 1, tessellation: 48 }, scene)); d.rotation.x = Math.PI / 2; d.position.y = 0.2; const m2 = own(new B.StandardMaterial('pulseM' + i, scene)); m2.disableLighting = true; m2.emissiveColor = W.accent; m2.alpha = 0; d.material = m2; d.isPickable = false; d.isVisible = false; glow.addExcludedMesh(d); pulses.push({ d, m: m2, t: 9, R: 1 }); }
 
+      // Requisiten für die Szenen (liegen bereit und erscheinen nur, wenn sie gebraucht werden)
+      W.props = {}; W.timers = []; W.busyUntil = 0; W.flashUntil = 0;
+      const prop = (name, make) => { const n = own(new B.TransformNode('prop_' + name, scene)); make(n); n.setEnabled(false); W.props[name] = { n, until: 0, t0: 0 }; };
+      const red = mat('rot', '#d63a2f'), paperLines = texMat('blatt', 128, 96, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 128, 96); c.fillStyle = '#1565c0'; c.fillRect(12, 12, 70, 8); c.fillStyle = '#8a97a8'; [30, 44, 58, 72].forEach((y, i) => c.fillRect(12, y, 100 - i * 14, 5)); });
+      const chart = texMat('chart', 128, 96, c => { c.fillStyle = '#16263a'; c.fillRect(0, 0, 128, 96); ['#4fc3f7', '#81c784', '#ffd54f', '#ff8a65'].forEach((col, i) => { c.fillStyle = col; c.fillRect(16 + i * 26, 80 - (i + 1) * 15, 18, (i + 1) * 15); }); }, { em: 0.9 });
+      prop('pult', n => { box(n, 2.8, 0.18, 2.2, 0, 0.09, 0.3, mat('buehne', '#7b5a3c')); box(n, 0.9, 1.1, 0.55, 0, 0.73, -0.4, M.wood); box(n, 1.05, 0.07, 0.7, 0, 1.32, -0.4, M.dark); cyl(n, 0.05, 0.5, 0.3, 1.55, -0.4, M.metal, { cast: false }); });
+      prop('tafel', n => { cyl(n, 0.07, 2, -0.6, 1, 0, M.metal); cyl(n, 0.07, 2, 0.6, 1, 0, M.metal); box(n, 1.6, 1.15, 0.06, 0, 1.6, 0, M.white); plane(n, 1.5, 1.05, 0, 1.6, -0.04, paperLines, true); });
+      prop('schirm', n => { cyl(n, 0.1, 1.3, 0, 0.65, 0, M.metal); box(n, 0.9, 0.06, 0.5, 0, 0.04, 0, M.dark); box(n, 2, 1.25, 0.08, 0, 1.75, 0, M.dark); plane(n, 1.9, 1.15, 0, 1.75, -0.05, chart, true); });
+      prop('tisch', n => { box(n, 1.9, 0.08, 0.95, 0, 0.88, 0, M.wood); box(n, 0.08, 0.86, 0.85, -0.85, 0.43, 0, M.metal, { cast: false }); box(n, 0.08, 0.86, 0.85, 0.85, 0.43, 0, M.metal, { cast: false }); box(n, 0.8, 0.02, 0.6, 0, 0.93, 0, M.white, { cast: false }); cyl(n, 0.16, 0.03, 0.25, 0.95, 0.15, red, { cast: false }); });
+      prop('kiste', n => { box(n, 0.8, 0.6, 0.6, 0, 0.3, 0, mat('karton', '#c49a5a')); box(n, 0.5, 0.32, 0.04, 0, 0.8, 0, mat('screen', '#1d2630', { em: '#3f7fb5' }), { cast: false }); });
+      prop('stop', n => { cyl(n, 0.1, 2.3, 0, 1.15, 0, M.metal); const o8 = cyl(n, 1.3, 0.08, 0, 2.5, 0, red, { t: 8 }); o8.rotation.x = Math.PI / 2; o8.rotation.y = Math.PI / 8; box(n, 0.85, 0.2, 0.1, 0, 2.5, 0, M.white, { cast: false }); });
+      prop('schranke', n => { cyl(n, 0.14, 1.1, -1.9, 0.55, 0, M.dark); cyl(n, 0.14, 1.1, 1.9, 0.55, 0, M.dark); [-1.4, -0.7, 0, 0.7, 1.4].forEach((x, i) => box(n, 0.72, 0.2, 0.16, x, 1.05, 0, i % 2 ? M.white : red, { cast: false })); });
+      prop('zahnrad', n => { const t = own(B.MeshBuilder.CreateTorus('gear', { diameter: 1.7, thickness: 0.36, tessellation: 12 }, scene)); t.parent = n; t.rotation.x = Math.PI / 2; const gm = pm('gearM'); gm.diffuseColor = W.accent; gm.emissiveColor = W.accent.scale(0.6); t.material = gm; t.isPickable = false; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; const z = box(n, 0.3, 0.3, 0.3, Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0, gm, { cast: false }); z.rotation.z = a; } });
+      // Flugobjekte: Blätter, Münzen, Datenpakete
+      W.fly = own(B.MeshBuilder.CreateBox('fly', { width: 0.5, height: 0.05, depth: 0.38 }, scene)); const fm = pm('flyM'); fm.emissiveColor = new B.Color3(0.55, 0.55, 0.55); W.fly.material = fm; W.fly.isPickable = false; W.fly.alwaysSelectAsActiveMesh = true;
+      W.fly._mat = new Float32Array(16 * 96); W.fly.thinInstanceSetBuffer('matrix', W.fly._mat, 16, false); W.fly._col = new Float32Array(4 * 96).fill(1); W.fly.thinInstanceSetBuffer('color', W.fly._col, 4, false); W.flying = []; W.flyDirty = true;
+      // Konfetti und Funken
+      const dotTex = own(new B.DynamicTexture('dot', { width: 16, height: 16 }, scene, false)); dotTex.getContext().fillStyle = '#fff'; dotTex.getContext().fillRect(0, 0, 16, 16); dotTex.update();
+      const conf = own(new B.ParticleSystem('conf', 400, scene)); conf.particleTexture = dotTex; conf.emitter = V3(0, 3, 0); conf.minEmitBox = V3(-1.5, 0, -1.5); conf.maxEmitBox = V3(1.5, 0.4, 1.5);
+      conf.direction1 = V3(-2.5, 6, -2.5); conf.direction2 = V3(2.5, 10, 2.5); conf.gravity = V3(0, -9, 0); conf.minSize = 0.14; conf.maxSize = 0.26; conf.minLifeTime = 1.2; conf.maxLifeTime = 2.2; conf.minEmitPower = 0.8; conf.maxEmitPower = 1.4; conf.minAngularSpeed = -6; conf.maxAngularSpeed = 6;
+      conf.colorDead = new B.Color4(1, 1, 1, 0); conf.emitRate = 0; conf.blendMode = B.ParticleSystem.BLENDMODE_STANDARD; conf.start(); W.conf = conf;
+      const say = document.createElement('div'); say.className = 'w3d-say'; say.hidden = true;
+
       // Beschriftungen
       tagsEl.innerHTML = '';
       ops.forEach(id => { const t = document.createElement('button'); t.type = 'button'; t.className = 'w3d-tag'; t.dataset.dept = id; tagsEl.appendChild(t); W.tags[id] = t; });
       const ht = document.createElement('div'); ht.className = 'w3d-tag hub'; tagsEl.appendChild(ht); W.tags._hub = ht;
       const me = document.createElement('div'); me.className = 'w3d-me'; me.hidden = true; tagsEl.appendChild(me); W.meTag = me;
-      const cap = document.createElement('div'); cap.className = 'w3d-cap'; cap.hidden = true; tagsEl.appendChild(cap); W.cap = cap;
+      let cap = el.querySelector('.w3d-cap'); if (!cap) { cap = document.createElement('div'); el.appendChild(cap); } cap.className = 'w3d-cap'; cap.hidden = true; W.cap = cap; tagsEl.appendChild(say); W.say = say; W.sayUntil = 0;
       // Figuren einmal einfärben
       W.figs.forEach(f => { setCol(P.top, f.i, f.cloth); setCol(P.head, f.i, f.skin); setCol(P.hair, f.i, f.hair); });
       ['top', 'head', 'hair'].forEach(n => P[n].thinInstanceBufferUpdated('color'));
@@ -380,7 +404,6 @@
         const off = Z.figs.filter(f => !f.on).sort((a, b) => a.rnd - b.rnd), hs = BK.filter(b => d.b[b] >= 35).sort((a, b) => d.b[b] - d.b[a]);
         const mx = Math.max(d.b.W, d.b.K, d.b.O, d.b.D), n = Math.round(off.length * clamp((mx - 25) / 55, 0, 1) * 0.75), sum = hs.reduce((s, b) => s + d.b[b] - 28, 0); let at = 0;
         hs.forEach((b, hi) => { let c = hi === hs.length - 1 ? n - at : Math.round(n * (d.b[b] - 28) / sum); c = clamp(c, 0, n - at); for (let j = 0; j < c; j++) off[at + j].bub = Z.vis[b] ? BIDX[b] : BIDX.X; at += c; });
-        const c = Z.over ? C3('#e2483d') : W.accent; Z.cableMat.emissiveColor = d.live ? c.scale(0.9) : new B.Color3(0, 0, 0); Z.cableMat.diffuseColor = d.live ? c : C3('#6f7780');
       });
       peopleDirty = true;
       if (S.ev && S.step === 'lage' && lastEv !== S.round + S.ev.titel) { lastEv = S.round + S.ev.titel; if (!o.initial) banner((X.RN[S.round] ? X.RN[S.round].w + ' · ' : '') + S.ev.titel); }
@@ -391,7 +414,7 @@
 
     /* ------------------------------------------------------------ Szenen: Was ist in dieser Runde passiert? */
     function play(S, X) {
-      scenes.length = 0; feedEl.innerHTML = '';
+      scenes.length = 0; feedEl.innerHTML = ''; W.timers.length = 0;
       const A = X.A, seen = {}, team = [], dept = [];
       (S.order || []).forEach(pid => {
         const ch = S.choices && S.choices[pid], c = W.cast[pid]; if (!ch || !c) return;
@@ -399,39 +422,145 @@
           const a = A[pk.a]; if (!a) return; const key = pk.a + ':' + (a.tg ? pk.t : ''); if (seen[key]) return;
           const who = c.r.person.split(',')[0] + ' · ' + c.r.titel, kd = kind(pk.a, a.n);
           if (a.r === 'DEPT') {
-            if (/flur_neg/.test(pk.a) && W.zone[pk.t]) { seen[key] = 1; dept.push({ fig: c.fig, to: pk.t, i: '💬', bad: 1, txt: 'Bedenken machen die Runde', who }); }
-            else if (/flur_pos/.test(pk.a) && W.zone[pk.t]) { seen[key] = 1; dept.push({ fig: c.fig, to: pk.t, i: '💬', txt: 'Gutes wird weitererzählt', who }); }
-            else if (/melden/.test(pk.a)) { seen[key] = 1; dept.push({ fig: c.fig, to: null, i: '🗣️', txt: 'Spricht das eigene Anliegen offen an', who }); }
-            else if (/pate|key/.test(pk.a)) { seen[key] = 1; dept.push({ fig: c.fig, to: c.r.dept, stay: 1, i: '🙋', txt: 'Meldet sich freiwillig als Hilfe für andere', who }); }
+            if (/flur_neg/.test(pk.a) && W.zone[pk.t]) { seen[key] = 1; dept.push({ fig: c.fig, to: pk.t, i: '💬', bad: 1, typ: 'flur', txt: 'Bedenken machen die Runde', who }); }
+            else if (/flur_pos/.test(pk.a) && W.zone[pk.t]) { seen[key] = 1; dept.push({ fig: c.fig, to: pk.t, i: '💬', typ: 'flur', txt: 'Gutes wird weitererzählt', who }); }
+            else if (/melden/.test(pk.a)) { seen[key] = 1; dept.push({ fig: c.fig, to: null, i: '🗣️', typ: 'melden', txt: 'Spricht das eigene Anliegen offen an', who, quote: X.QUOTES[c.r.dept] && X.QUOTES[c.r.dept][c.r.bar] }); }
+            else if (/pate|key/.test(pk.a)) { seen[key] = 1; dept.push({ fig: c.fig, to: c.r.dept, stay: 1, i: '🙋', typ: 'pate', txt: 'Meldet sich freiwillig als Hilfe für andere', who }); }
             return;
           }
           seen[key] = 1;
-          if (a.r === 'LEAD') { dept.push({ fig: c.fig, to: c.r.dept, stay: 1, i: kd.i, bad: kd.bad, txt: a.n, who }); return; }
-          team.push({ fig: c.fig, to: a.tg && W.zone[pk.t] ? pk.t : null, i: kd.i, bad: kd.bad, txt: a.n, who, prio: X.PRIO[a.r] || 0 });
+          if (a.r === 'LEAD') { dept.push({ fig: c.fig, to: c.r.dept, stay: 1, i: kd.i, bad: kd.bad, typ: kd.typ === 'schutz' ? 'schutz' : 'vorbild', txt: a.n, who }); return; }
+          team.push({ fig: c.fig, to: a.tg && W.zone[pk.t] ? pk.t : null, i: kd.i, bad: kd.bad, typ: kd.typ, txt: a.n, who, prio: X.PRIO[a.r] || 0 });
         });
       });
       team.sort((a, b) => a.prio - b.prio);
       team.concat(dept.slice(0, 4)).slice(0, 10).forEach(s => scenes.push(s));
-      // Start von Gruppen
-      X.OPS.forEach(id => { const d = S.d[id], Z = W.zone[id]; if (d.live === S.round) scenes.push(Z.over ? { to: id, i: '⚠️', bad: 1, txt: 'Überrollt: ' + Z.D.kurz + ' startet trotz hoher Hürde', who: '' } : { to: id, i: '🚀', txt: ((X.TXT && X.TXT.liveVerb) || 'Gestartet') + ': ' + Z.D.kurz, who: '' }); });
-      scenes.forEach((s, i) => { s.at = time + 0.4 + i * 3.1; s.done = false; });
-      W.resDelta = S.res.by; W.resAt = scenes.length ? scenes[scenes.length - 1].at + 3.1 : time + 0.3; W.resShown = false;
+      X.OPS.forEach(id => { const d = S.d[id], Z = W.zone[id]; if (d.live === S.round) scenes.push(Z.over ? { to: id, i: '⚠️', bad: 1, typ: 'ueber', txt: 'Überrollt: ' + Z.D.kurz + ' startet trotz hoher Hürde', who: '' } : { to: id, i: '🚀', typ: 'start', txt: ((X.TXT && X.TXT.liveVerb) || 'Gestartet') + ': ' + Z.D.kurz, who: '' }); });
+      const DUR = { reden: 5.2, druck: 5.2, hoeren: 5, lernen: 5, flur: 4.8, melden: 4.8, regel: 4.8, technik: 4.6, feier: 4.2, start: 4.2, ueber: 4.4, pate: 3.4, schutz: 3.8, vorbild: 4, stop: 3.8, geld: 3.8 };
+      let at = time + 0.4;
+      scenes.forEach(s => { s.dur = DUR[s.typ] || 4.2; if (s.typ === 'reden' && s.to) s.dur = 4.6; s.at = at; at += s.dur; s.done = false; });
+      // Wo eine Gruppe startet, gehen die Geräte erst in der Startszene nacheinander an
+      scenes.filter(s => s.typ === 'start' || s.typ === 'ueber').forEach(s => { W.zone[s.to].figs.filter(f => f.on).forEach((f, j) => { f.devAt = s.at + 1.2 + j * 0.14; }); });
+      W.busyUntil = at + 6;
+      W.resDelta = S.res.by; W.resAt = at; W.resShown = false;
     }
-    function arcPath(fromAng, toAng, r) { const pts = []; let d = toAng - fromAng; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const n = Math.max(1, Math.ceil(Math.abs(d) / 0.35)); for (let i = 1; i <= n; i++) { const a = fromAng + d * i / n; pts.push(V3(Math.cos(a) * r, 0.1, Math.sin(a) * r)); } return pts; }
+    const pt = (a, r) => V3(Math.cos(a) * r, 0.1, Math.sin(a) * r);
+    function arcPath(fromAng, toAng, r) { const pts = []; let d = toAng - fromAng; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const n = Math.max(1, Math.ceil(Math.abs(d) / 0.35)); for (let i = 1; i <= n; i++) pts.push(pt(fromAng + d * i / n, r)); return pts; }
+    // Jemand geht zu einem Ziel, bleibt dort und geht zurück. Rückgabe: Sekunden bis zur Ankunft.
+    function walk(f, target, Zt, stay, faceYaw) {
+      if (!f || f.path.length) return 0.6;
+      const Zf = W.zone[f.zone]; let out;
+      if (Zf.stab) out = Zt ? arcPath(f.ang, Zt.ang, 6.6).concat([target]) : [target];
+      else if (Zt === Zf) out = [target];
+      else { out = [Zf.front.clone(), pt(Zf.ang, 9.5)]; if (Zt) out = out.concat(arcPath(Zf.ang, Zt.ang, 9.5)); out.push(target); }
+      let len = 0, p0 = f.pos; out.forEach(q => { len += Math.hypot(q.x - p0.x, q.z - p0.z); p0 = q; });
+      const back = out.slice(0, -1).reverse().concat([f.home.clone()]);
+      f.path = out.map(p => ({ p })).concat(faceYaw != null ? [{ yaw: faceYaw }] : [], [{ wait: stay }], back.map(p => ({ p })), [{ yaw: f.homeYaw }]);
+      return Math.min(2.6, len / 13);
+    }
+    const after = (d, fn) => W.timers.push({ at: time + d, fn });
+    const face = (g, p) => Math.atan2(p.x - g.pos.x, p.z - g.pos.z);
+    function look(figs, p, dur, delay) { after(delay || 0, () => figs.forEach(g => { if (!g.path.length) { g.lookYaw = face(g, p); g.lookUntil = time + dur; } })); }
+    function tmp(figs, cell, dur, delay, stagger) { figs.forEach((g, i) => after((delay || 0) + i * (stagger || 0), () => { g.tmpBub = BIDX[cell]; g.tmpUntil = time + dur; })); }
+    function hop(figs, dur, delay) { after(delay || 0, () => figs.forEach(g => { g.hopUntil = time + dur; })); }
+    function stepTo(g, p, stay, delay, yaw) { if (g.path.length) return; g.path = [{ wait: delay || 0.01 }, { p }, { yaw: yaw != null ? yaw : g.homeYaw }, { wait: stay }, { p: g.home.clone() }, { yaw: g.homeYaw }]; }
+    function showProp(name, pos, yaw, dur, follow, followFor) { const p = W.props[name]; p.n.position.copyFrom(pos); p.n.rotation.y = yaw || 0; p.n.setEnabled(true); p.t0 = time; p.until = time + dur; p.rest = pos.clone(); p.follow = follow || null; p.followUntil = time + (followFor || 0); }
+    const FLY = { blatt: new B.Color3(1, 1, 1), geld: new B.Color3(1, 0.8, 0.2), daten: new B.Color3(0.35, 0.85, 1) };
+    function fly(kindName, from, to, delay, dur) { if (W.flying.length < 96) W.flying.push({ c: FLY[kindName], from: from.clone(), to: to.clone(), t0: time + (delay || 0), dur: dur || 1.3 }); }
+    function confetti(pos, n, sparks) { const c = W.conf; c.emitter = pos.clone(); if (sparks) { c.color1 = new B.Color4(1, 0.9, 0.4, 1); c.color2 = new B.Color4(0.4, 0.85, 1, 1); } else { c.color1 = new B.Color4(1, 0.35, 0.45, 1); c.color2 = new B.Color4(0.3, 0.75, 1, 1); } c.manualEmitCount = n; }
+    function sayAt(g, text, dur) { if (!text) return; W.say.textContent = text; W.say.hidden = false; W.sayFig = g; W.sayUntil = time + dur; }
+    function ring(Zt, bad, delay) { after(delay || 0, () => { const p = pulses.find(x => x.t > 1.8) || pulses[0]; p.t = 0; p.R = Zt ? 8.5 : W.ring + 9; p.d.position.x = Zt ? Zt.cx : 0; p.d.position.z = Zt ? Zt.cz : 0; p.m.emissiveColor = bad ? C3('#e2483d') : W.accent; p.d.isVisible = true; }); }
+
     function startScene(s) {
-      const Zt = s.to && !W.zone[s.to].stab ? W.zone[s.to] : null, f = s.fig;
-      const target = Zt ? Zt.front.clone() : V3(0, 0.1, -7.2);
-      s.pos = Zt ? V3(Zt.front.x, 3.4, Zt.front.z) : V3(0, 4.6, -4);
-      if (f && !s.stay && !f.path.length) {
-        const Zf = W.zone[f.zone]; let out;
-        if (Zf.stab) out = Zt ? arcPath(f.ang, Zt.ang, 6.6).concat([target]) : [target];
-        else { const a0 = Zf.ang; out = [Zf.front.clone(), V3(Math.cos(a0) * 9.5, 0.1, Math.sin(a0) * 9.5)]; if (Zt) out = out.concat(arcPath(a0, Zt.ang, 9.5), [target]); else out.push(V3(Math.cos(a0) * 6.5, 0.1, Math.sin(a0) * 6.5)); }
-        const back = out.slice(0, -1).reverse().concat([f.home.clone()]);
-        f.path = out.map(p => ({ p })).concat([{ wait: 2.3 }], back.map(p => ({ p })), [{ yaw: f.homeYaw }]);
+      const X = W.X, Zt = s.to && !W.zone[s.to].stab ? W.zone[s.to] : null, f = s.fig, Zf = f ? W.zone[f.zone] : null, D = s.dur;
+      const zones = X.OPS.map(id => W.zone[id]), ops = W.figs.filter(g => !W.zone[g.zone].stab), aud = Zt ? Zt.figs : ops;
+      const podium = V3(0, 0.1, -6.2), hubTop = V3(0, 2.2, -0.6), stay = D - 1.4;
+      let capPos = Zt ? V3(Zt.front.x, 4.4, Zt.front.z) : V3(0, 5.4, -5), eta = 0;
+      switch (s.typ) {
+        case 'hoeren':
+          if (Zt) { // Zuhören: drei Menschen treten vor, es wird gesprochen, ein typischer Satz fällt
+            eta = walk(f, Zt.L(0, 7.6), Zt, stay, Zt.yaw + Math.PI);
+            const g3 = Zt.figs.slice(0, 3); g3.forEach((g, i) => stepTo(g, Zt.L((i - 1) * 1.5, 6.1), stay - 0.6, eta * 0.6));
+            tmp(g3, 'S', 1, eta + 0.8, 0.5); const top = BK.filter(b => Zt.vis[b]).sort((a, b) => Zt.d.b[b] - Zt.d.b[a])[0];
+            after(eta + 1.6, () => sayAt(g3[1] || g3[0], top && X.QUOTES[Zt.id] ? X.QUOTES[Zt.id][top] : '', D - eta - 2)); ring(Zt, 0, eta);
+          } else { // Umfrage: Zettel kommen aus allen Gruppen zum Projektbüro
+            eta = walk(f, podium, null, stay, Math.PI); zones.forEach((Z, i) => { for (let j = 0; j < 3; j++) fly('blatt', Z.L((j - 1) * 1.6, 4, 1.8), hubTop, 0.5 + i * 0.15 + j * 0.12, 1.5); }); look(ops, V3(0, 0, 0), D - 1, 0.3);
+          }
+          break;
+        case 'lernen':
+          if (Zt) { // Üben: Tafel aufstellen, alle schauen hin, dann üben sie zu zweit
+            const tp = Zt.L(-2.6, 7.2); showProp('tafel', tp, Zt.yaw, D); eta = walk(f, Zt.L(-1.2, 7.5), Zt, stay, Zt.yaw + Math.PI);
+            look(Zt.figs, tp, 1.5, eta * 0.7);
+            after(eta + 1.5, () => Zt.figs.forEach((g, i) => { const nb = Zt.figs[i ^ 1]; if (nb && !g.path.length) { g.lookYaw = face(g, nb.pos); g.lookUntil = time + D - eta - 2; } }));
+            tmp(Zt.figs.filter(g => !g.on), 'J', 1.4, eta + 2.2, 0.15); ring(Zt, 0, eta);
+          } else { eta = walk(f, podium, null, stay, Math.PI); zones.forEach((Z, i) => { for (let j = 0; j < 3; j++) fly('blatt', hubTop, Z.L((j - 1) * 1.6, 4, 1.6), 0.6 + i * 0.15 + j * 0.1, 1.5); tmp(Z.figs.filter(g => !g.on).slice(0, 3), 'J', 1.4, 2.4 + i * 0.15, 0.15); }); ring(null, 0, 0.6); }
+          break;
+        case 'reden':
+          if (Zt) { // Erklären oder vorführen: Bildschirm vor der Gruppe, die Gruppe hört zu
+            const sp = Zt.L(2.6, 7.2); showProp('schirm', sp, Zt.yaw, D); eta = walk(f, Zt.L(1.1, 7.5), Zt, stay, Zt.yaw + Math.PI);
+            look(Zt.figs, sp, D - eta - 0.8, eta * 0.7); tmp(Zt.figs.filter(g => !g.on).slice(0, 5), 'H', 1.5, eta + 1.4, 0.25); ring(Zt, 0, eta);
+          } else { // Versammlung: Rednerpult, aus jeder Gruppe kommen zwei zum Platz, alle hören zu
+            showProp('pult', V3(0, 0.08, -6), 0, D); eta = walk(f, V3(0, 0.3, -5.6), null, stay, Math.PI);
+            zones.forEach(Z => Z.figs.slice(0, 2).forEach((g, j) => stepTo(g, pt(Z.ang + (j ? 0.14 : -0.14), 8.9), D - 2.6, 0.2, Z.yaw)));
+            look(ops, V3(0, 0, -6), D - 1.2, 0.4); ring(null, 0, eta + 0.3); ring(null, 0, eta + 1.5);
+          }
+          break;
+        case 'regel': { // Regel, Zusage oder Beschluss: am Tisch unterschrieben, dann als Aushang an die Gebäude
+          const tb = V3(1.8, 0.08, -6.4); showProp('tisch', tb, 0, D); eta = walk(f, V3(1.8, 0.1, -5.5), null, stay, Math.PI);
+          after(eta + 0.5, () => confetti(V3(1.8, 1.3, -6.4), 25, 1));
+          (Zt ? [Zt] : zones).forEach((Z, i) => { for (let j = 0; j < (Zt ? 4 : 2); j++) fly('blatt', V3(1.8, 1.2, -6.4), Z.L((j - 0.5) * 2.2, -1.7, Math.max(1.6, Z.h * 0.6)), eta + 1 + i * 0.16 + j * 0.2, 1.6); });
+          look(aud, tb, D - 1, 0.4); tmp(aud.filter(g => !g.on && g.slot < 2), 'J', 1.3, eta + 2.8, 0.05); ring(Zt, 0, eta + 1);
+          break; }
+        case 'technik':
+          if (Zt) { // Gerät oder Lösung wird zur Gruppe gebracht und dort aufgebaut
+            const kp = Zt.L(1.8, 6.4); eta = walk(f, Zt.L(0.6, 7.4), Zt, stay, Zt.yaw + Math.PI); showProp('kiste', kp, Zt.yaw + Math.PI, D + 0.6, f, eta);
+            after(eta + 0.3, () => confetti(V3(kp.x, 1.2, kp.z), 40, 1)); look(Zt.figs, kp, D - eta - 0.6, eta); tmp(Zt.figs.filter(g => !g.on).slice(0, 4), 'H', 1.4, eta + 1.3, 0.2); ring(Zt, 0, eta + 0.3);
+          } else { // Arbeit am System im Projektbüro, Verbesserungen gehen an alle
+            showProp('zahnrad', V3(0, 4.9, 1.2), 0, D); eta = walk(f, V3(-1.6, 0.1, -1.4), null, stay, 0); after(0.8, () => confetti(V3(0, 3.6, 0.6), 50, 1));
+            zones.forEach((Z, i) => { for (let j = 0; j < 2; j++) fly('daten', hubTop, Z.L((j - 0.5) * 2, 4.2, 1.7), 1.4 + i * 0.12 + j * 0.25, 1.3); }); ring(null, 0, 1.4);
+          }
+          break;
+        case 'geld': // Geld oder Zeit wird freigegeben
+          eta = walk(f, podium, null, stay, Math.PI); (Zt ? [Zt] : zones).forEach((Z, i) => { for (let j = 0; j < (Zt ? 6 : 3); j++) fly('geld', hubTop, Z.L((j - 1) * 1.4, 4.4, 1.6), 0.7 + i * 0.14 + j * 0.16, 1.4); }); look(aud, V3(0, 0, 0), D - 1.2, 0.5); ring(Zt, 0, 1.2);
+          break;
+        case 'feier': { // Erfolg oder Dank: Konfetti, die Menschen freuen sich
+          const c = Zt ? V3(Zt.cx, 2.5, Zt.cz) : V3(0, 3, -4); eta = walk(f, Zt ? Zt.L(0, 7.4) : podium, Zt, stay, Zt ? Zt.yaw + Math.PI : Math.PI);
+          after(eta * 0.7 + 0.3, () => confetti(c, 160)); after(eta * 0.7 + 1.3, () => confetti(c, 100)); hop(Zt ? Zt.figs : ops.filter(g => g.on), 2.2, eta * 0.7 + 0.4); tmp(aud.filter(g => g.slot < 3), 'J', 1.8, eta * 0.7 + 0.6, 0.06); ring(Zt, 0, eta * 0.7);
+          break; }
+        case 'vorbild': // Vorleben: Die Person tritt vor und zeigt, dass sie selbst damit arbeitet
+          if (s.stay && Zf && !Zf.stab) { capPos = V3(Zf.front.x, 4.4, Zf.front.z); stepTo(f, Zf.L(0, 6.8), D - 1.4, 0.05, Zf.yaw + Math.PI); f.forceDev = time + D; look(Zf.figs.filter(g => g !== f), Zf.L(0, 6.8), D - 1.2, 0.6); tmp(Zf.figs.filter(g => g !== f && !g.on).slice(0, 6), 'J', 1.4, 1.6, 0.2); ring(Zf, 0, 0.6); }
+          else { eta = walk(f, podium, null, stay, Math.PI); f.forceDev = time + D + 1; look(ops, podium, D - 1.2, 0.5); zones.forEach((Z, i) => tmp(Z.figs.filter(g => !g.on).slice(0, 2), 'J', 1.4, eta + 1.2 + i * 0.12, 0.1)); ring(null, 0, eta + 0.4); }
+          break;
+        case 'druck': // Druck von oben: Ansage am Pult, die Menschen wenden sich ab
+          showProp('pult', V3(0, 0.08, -6), 0, D); eta = walk(f, V3(0, 0.3, -5.6), null, stay, Math.PI); ring(null, 1, eta + 0.4); ring(null, 1, eta + 1.2);
+          after(eta + 0.9, () => ops.forEach(g => { if (!g.path.length) { g.lookYaw = g.homeYaw + Math.PI; g.lookUntil = time + D - eta - 1.4; } })); tmp(ops.filter((g, i) => i % 3 === 0), 'A', D - eta - 1.8, eta + 1.2, 0.02);
+          break;
+        case 'stop': // Einspruch: Stoppschild, alle Leitungen blinken rot
+          showProp('stop', V3(0, 0.08, -7.6), 0, D); eta = walk(f, V3(1.3, 0.1, -7.2), null, stay, Math.PI); W.flashUntil = time + D; ring(null, 1, 0.5);
+          break;
+        case 'schutz': // Leitung stellt sich vor die Gruppe und macht dicht
+          if (Zf && !Zf.stab) { capPos = V3(Zf.front.x, 4.4, Zf.front.z); showProp('schranke', Zf.L(0, 7.6), Zf.yaw, D); stepTo(f, Zf.L(0, 6.7), D - 1.3, 0.05, Zf.yaw); tmp(Zf.figs.filter(g => g !== f).slice(0, 4), 'A', 1.6, 1.2, 0.15); ring(Zf, 1, 0.5); }
+          break;
+        case 'flur': // Flurfunk: jemand geht hinüber, ein paar stecken die Köpfe zusammen, es macht die Runde
+          if (Zt) { eta = walk(f, Zt.L(0, 7.4), Zt, stay, Zt.yaw + Math.PI); const g3 = Zt.figs.slice(0, 3); g3.forEach((g, i) => stepTo(g, Zt.L((i - 1) * 1.4, 6.2), stay - 0.8, eta * 0.6)); tmp(g3, 'S', 0.9, eta + 0.6, 0.3); tmp(Zt.figs.slice(3), s.bad ? 'A' : 'J', 1.5, eta + 1.8, 0.14); ring(Zt, s.bad, eta + 1.6); }
+          break;
+        case 'melden': // Jemand geht zum Projektbüro und sagt offen, was los ist
+          if (Zf && !Zf.stab) { const mp = pt(Zf.ang, 7.6); capPos = V3(mp.x, 4.6, mp.z); eta = walk(f, mp, null, stay, Zf.yaw); const st = X.STAB && W.zone[X.STAB]; if (st) { const h = st.figs.slice().sort((a, b) => Math.hypot(a.pos.x - mp.x, a.pos.z - mp.z) - Math.hypot(b.pos.x - mp.x, b.pos.z - mp.z))[0]; stepTo(h, pt(Zf.ang, 5.9), stay, 0.2, Zf.yaw + Math.PI); } tmp([f], 'S', 0.9, eta + 0.2); after(eta + 1.1, () => sayAt(f, s.quote, D - eta - 1.6)); }
+          break;
+        case 'pate': // Freiwillig melden: vortreten, die anderen schauen hin
+          if (Zf && !Zf.stab) { capPos = V3(Zf.front.x, 4.4, Zf.front.z); stepTo(f, Zf.L(0, 6.6), D - 1.4, 0.05, Zf.yaw + Math.PI); hop([f], 1.4, 0.8); tmp([f], 'J', 1.6, 0.9); look(Zf.figs.filter(g => g !== f), Zf.L(0, 6.6), D - 1.4, 0.6); }
+          break;
+        case 'start': // Start: Datenpakete laufen vom Projektbüro zur Gruppe, die Geräte gehen nacheinander an
+          if (Zt) { Zt.figs.filter(g => g.on).forEach((g, j) => fly('daten', hubTop, V3(g.pos.x, 1.6, g.pos.z), 0.2 + j * 0.14, 1)); look(Zt.figs, V3(0, 0, 0), 1.2, 0.2); hop(Zt.figs.filter(g => g.on), 1, 2.6); ring(Zt, 0, 0.3); ring(Zt, 0, 1.4); }
+          break;
+        case 'ueber': // Überrollt: Geräte werden verteilt, aber die Menschen wenden sich ab
+          if (Zt) { Zt.figs.forEach((g, j) => fly('daten', hubTop, V3(g.pos.x, 1.6, g.pos.z), 0.2 + j * 0.08, 0.9)); after(1.4, () => Zt.figs.filter(g => !g.on).forEach(g => { g.lookYaw = g.homeYaw + Math.PI; g.lookUntil = time + D - 1.8; })); tmp(Zt.figs.filter(g => !g.on), 'A', D - 2.2, 1.6, 0.05); ring(Zt, 1, 0.3); ring(Zt, 1, 1.3); }
+          break;
+        default: eta = walk(f, Zt ? Zt.front.clone() : podium, Zt, stay); ring(Zt, s.bad, eta);
       }
-      W.cap.innerHTML = '<b>' + s.i + ' ' + esc(s.txt) + '</b>' + (s.who ? '<span>' + esc(s.who) + '</span>' : ''); W.cap.className = 'w3d-cap' + (s.bad ? ' bad' : ''); W.cap.hidden = false; W.capPos = s.pos; W.capUntil = s.at + 2.9;
+      if (!focusId) { const Zc = Zt || (s.stay && Zf && !Zf.stab ? Zf : null); camGoal = Zc ? { t: V3(Zc.cx * 0.8, 1.5, Zc.cz * 0.8), r: 34, b: 1.02, a: Zc.ang + Math.PI + 0.3 } : { t: V3(0, 1, -2), r: Math.min(HOME.r, 56), b: 0.92, a: -Math.PI / 2 - 0.25 }; W.camBack = true; }
+      W.cap.innerHTML = '<b>' + s.i + ' ' + esc(s.txt) + '</b>' + (s.who ? '<span>' + esc(s.who) + '</span>' : ''); W.cap.className = 'w3d-cap' + (s.bad ? ' bad' : ''); W.cap.hidden = false; W.capUntil = time + D - 0.3;
       const li = document.createElement('div'); li.className = s.bad ? 'bad' : ''; li.innerHTML = s.i + ' ' + esc(s.txt) + (Zt && s.who ? ' <i>→ ' + esc(Zt.D.kurz) + '</i>' : ''); feedEl.appendChild(li); while (feedEl.children.length > 5) feedEl.firstChild.remove();
-      const p = pulses.find(x => x.t > 1.8) || pulses[0]; p.t = 0; p.R = Zt ? 8.5 : W.ring + 9; p.d.position.x = Zt ? Zt.cx : 0; p.d.position.z = Zt ? Zt.cz : 0; p.m.emissiveColor = s.bad ? C3('#e2483d') : W.accent; p.d.isVisible = true;
     }
     function banner(txt) { bannerEl.textContent = txt; bannerEl.hidden = false; bannerEl.classList.remove('on'); void bannerEl.offsetWidth; bannerEl.classList.add('on'); clearTimeout(banner.t); banner.t = setTimeout(() => { bannerEl.hidden = true; }, 6500); }
     function floatTxt(pos, txt, cls) { const d = document.createElement('div'); d.className = 'w3d-float ' + cls; d.textContent = txt; fxEl.appendChild(d); fxQ.push({ d, pos: pos.clone(), t: 0 }); }
@@ -500,8 +629,18 @@
       const dt = Math.min(0.05, engine.getDeltaTime() / 1000); time += dt;
       const P = W.P;
       scenes.forEach(s => { if (!s.done && time >= s.at) { s.done = true; startScene(s); } });
-      if (W.resDelta && !W.resShown && time >= W.resAt) { W.resShown = true; Object.keys(W.resDelta).forEach(id => { const dd = W.resDelta[id].d, Z = W.zone[id]; if (dd && Z) floatTxt(Z.stab ? V3(0, 4, 0) : V3(Z.cx, Z.h + 1.5, Z.cz), (dd > 0 ? '+' : '') + dd, dd > 0 ? 'up' : 'down'); }); }
+      if (W.resDelta && !W.resShown && time >= W.resAt) { W.resShown = true; if (W.camBack && !focusId) camGoal = { t: V3(0, 1, 0), r: HOME.r, b: HOME.b, a: -Math.PI / 2 - 0.3 }; W.camBack = false; Object.keys(W.resDelta).forEach(id => { const dd = W.resDelta[id].d, Z = W.zone[id]; if (dd && Z) floatTxt(Z.stab ? V3(0, 4, 0) : V3(Z.cx, Z.h + 1.5, Z.cz), (dd > 0 ? '+' : '') + dd, dd > 0 ? 'up' : 'down'); }); }
       if (!W.cap.hidden && time > W.capUntil) W.cap.hidden = true;
+      if (!W.say.hidden && time > W.sayUntil) W.say.hidden = true;
+      for (let i = W.timers.length - 1; i >= 0; i--) if (time >= W.timers[i].at) { const t = W.timers.splice(i, 1)[0]; try { t.fn(); } catch (e) { console.error(e); } }
+      Object.keys(W.props).forEach(k => { const p = W.props[k]; if (!p.n.isEnabled()) return; if (time > p.until) { p.n.setEnabled(false); return; } const sc = Math.min(1, (time - p.t0) / 0.25, (p.until - time) / 0.25); p.n.scaling.setAll(Math.max(0.01, sc)); if (p.follow && time < p.followUntil) { const g = p.follow; p.n.position.set(g.pos.x + Math.sin(g.yaw) * 0.75, 0.75, g.pos.z + Math.cos(g.yaw) * 0.75); p.n.rotation.y = g.yaw; } else if (p.follow) { p.follow = null; p.n.position.copyFrom(p.rest); } if (k === 'zahnrad') p.n.rotation.z = time * 2.2; });
+      if (W.flying.length || W.flyDirty) {
+        for (let i = W.flying.length - 1; i >= 0; i--) if (time > W.flying[i].t0 + W.flying[i].dur) W.flying.splice(i, 1);
+        for (let i = 0; i < 96; i++) { const it = W.flying[i]; if (!it || time < it.t0) { setInst(W.fly, i, 0, -20, 0, 0, 0); continue; } const u = (time - it.t0) / it.dur, e = u * u * (3 - 2 * u); setInst(W.fly, i, lerp(it.from.x, it.to.x, e), lerp(it.from.y, it.to.y, e) + Math.sin(Math.PI * u) * 4.5, lerp(it.from.z, it.to.z, e), 2.6, u * 9 + i); setCol(W.fly, i, it.c); }
+        W.fly.thinInstanceBufferUpdated('matrix'); W.fly.thinInstanceBufferUpdated('color'); W.flyDirty = W.flying.length > 0;
+      }
+      if (time < W.flashUntil !== !!W.flashOn) { W.flashOn = time < W.flashUntil; peopleDirty = true; }
+      W.X.OPS.forEach(id => { const Z = W.zone[id]; if (!Z.d) return; const fl = W.flashOn && Math.sin(time * 10) > 0, c = fl || Z.over ? C3('#e2483d') : W.accent, on = Z.d.live || fl; Z.cableMat.emissiveColor = on ? c.scale(0.9) : B.Color3.BlackReadOnly; Z.cableMat.diffuseColor = on ? c : C3('#6f7780'); });
       pulses.forEach(p => { if (p.t > 1.8) { p.d.isVisible = false; return; } p.t += dt; const u = p.t / 1.8, s = 1 + (p.R - 1) * (1 - Math.pow(1 - u, 2)); p.d.scaling.set(s, s, s); p.m.alpha = 0.32 * (1 - u); });
       // Menschen
       const bs = clamp(camera.radius / 30, 0.8, 2.4); if (Math.abs(bs - (W.bs || 0)) > 0.02) { W.bs = bs; peopleDirty = true; W.figs.forEach(f => { f.sprite.width = 1.7 * bs; f.sprite.height = 0.85 * bs; }); }
@@ -510,15 +649,16 @@
         if (!f.path.length) return; moving = true; const st = f.path[0];
         if (st.wait != null) { st.wait -= dt; if (st.wait <= 0) f.path.shift(); return; }
         if (st.yaw != null) { f.yaw = st.yaw; f.path.shift(); return; }
-        const dx = st.p.x - f.pos.x, dz = st.p.z - f.pos.z, dist = Math.sqrt(dx * dx + dz * dz), step = dt * 9;
+        const dx = st.p.x - f.pos.x, dz = st.p.z - f.pos.z, dist = Math.sqrt(dx * dx + dz * dz), step = dt * 13;
         if (dist <= step) { f.pos.x = st.p.x; f.pos.z = st.p.z; f.path.shift(); } else { f.pos.x += dx / dist * step; f.pos.z += dz / dist * step; f.yaw = Math.atan2(dx, dz); }
       });
-      if (moving || peopleDirty) {
+      if (moving || peopleDirty || time < W.busyUntil) {
         W.figs.forEach(f => {
-          const walk = f.path.length && f.path[0].p, y = f.pos.y + (walk ? Math.abs(Math.sin(time * 14 + f.i)) * 0.07 : 0);
-          setInst(P.top, f.i, f.pos.x, y, f.pos.z, f.h, f.yaw); setInst(P.legs, f.i, f.pos.x, y, f.pos.z, f.h, f.yaw); setInst(P.head, f.i, f.pos.x, y, f.pos.z, f.h, f.yaw); setInst(P.hair, f.i, f.pos.x, y, f.pos.z, f.h, f.yaw);
-          setInst(P.dev, f.i, f.pos.x, y, f.pos.z, f.on ? f.h : 0, f.yaw); setInst(P.ring, f.i, f.pos.x, 0.14, f.pos.z, f.on ? 1.5 : 0, 0);
-          const sp = f.sprite, show = f.bub >= 0 && !f.path.length; sp.isVisible = show; if (show) { sp.cellIndex = f.bub; sp.position.set(f.pos.x, f.pos.y + 1.8 * f.h + 0.55 * bs, f.pos.z); }
+          const walk = f.path.length && f.path[0].p, yaw = !walk && f.lookUntil > time ? f.lookYaw : f.yaw, y = f.pos.y + (walk ? Math.abs(Math.sin(time * 14 + f.i)) * 0.07 : 0) + (f.hopUntil > time ? Math.abs(Math.sin(time * 9 + f.i)) * 0.35 : 0);
+          const dev = (f.on && time >= (f.devAt || 0)) || f.forceDev > time;
+          setInst(P.top, f.i, f.pos.x, y, f.pos.z, f.h, yaw); setInst(P.legs, f.i, f.pos.x, y, f.pos.z, f.h, yaw); setInst(P.head, f.i, f.pos.x, y, f.pos.z, f.h, yaw); setInst(P.hair, f.i, f.pos.x, y, f.pos.z, f.h, yaw);
+          setInst(P.dev, f.i, f.pos.x, y, f.pos.z, dev ? f.h : 0, yaw); setInst(P.ring, f.i, f.pos.x, 0.14, f.pos.z, dev ? 1.5 : 0, 0);
+          const cell = f.tmpUntil > time ? f.tmpBub : (f.path.length ? -1 : f.bub), sp = f.sprite, show = cell >= 0; sp.isVisible = show; if (show) { sp.cellIndex = cell; sp.position.set(f.pos.x, f.pos.y + 1.8 * f.h + 0.55 * bs, f.pos.z); }
         });
         ['top', 'legs', 'head', 'hair', 'dev', 'ring'].forEach(n => P[n].thinInstanceBufferUpdated('matrix')); peopleDirty = false;
       }
@@ -533,7 +673,7 @@
       const vp = camera.viewport.toGlobal(w, h), tm = scene.getTransformMatrix(), id4 = B.Matrix.IdentityReadOnly;
       const put = (node, p, anchor) => { const s = B.Vector3.Project(p, id4, tm, vp), vis = s.z > 0 && s.z < 1; node.style.transform = 'translate(' + Math.round(s.x) + 'px,' + Math.round(s.y) + 'px) translate(-50%,' + (anchor || '-100%') + ')'; node.style.opacity = vis ? '' : '0'; };
       Object.keys(W.tags).forEach(id => { put(W.tags[id], id === '_hub' ? V3(0, 5.6, 0.8) : W.zone[id].tagPos); if (id !== '_hub') W.tags[id].style.visibility = id === focusId ? 'hidden' : ''; });
-      if (!W.cap.hidden) put(W.cap, W.capPos);
+      if (!W.say.hidden && W.sayFig) put(W.say, V3(W.sayFig.pos.x, W.sayFig.pos.y + 3.1, W.sayFig.pos.z));
       if (W.me) { const f = W.me.fig, y = f.pos.y + 2.5 + Math.sin(time * 3) * 0.12; W.meCone.isVisible = true; W.meCone.position.set(f.pos.x, y, f.pos.z); W.meCone.rotation.y = time * 1.5; put(W.meTag, V3(f.pos.x, y + 0.45, f.pos.z)); } else W.meCone.isVisible = false;
       for (let i = fxQ.length - 1; i >= 0; i--) { const f = fxQ[i]; f.t += dt; put(f.d, f.pos.add(V3(0, 1 + f.t * 1.4, 0)), '-50%'); f.d.style.opacity = String(Math.max(0, 1 - f.t / 2.6)); if (f.t > 2.6) { f.d.remove(); fxQ.splice(i, 1); } }
     }
