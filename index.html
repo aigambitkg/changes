@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operation Kurswechsel LIVE</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚓%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Gemeinsame Change-Simulation: Einführung eines KI-CRM in einem Unternehmen mit 70 Mitarbeitenden.">
+<title>Wandel-Simulation LIVE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🌱%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Gemeinsame Wandel-Simulation mit 3D-Lagebild: Wie Menschen eine Veränderung mittragen. Szenarien aus Unternehmen, NGOs und Nachhaltigkeit.">
 <style>
 :root{--navy:#0b2545;--blue:#1565c0;--blue-2:#1e88e5;--cyan:#03d5e9;--cyan-l:#7eeaf5;--ice:#eaf4ff;--gold:#f5a623;--ok:#1a9b6c;--bad:#d64545;--muted:#5b6b7f;--line:#dbe4ee;--card:#fff;--bg:#f4f8fc;--text:#16263a;--radius:16px;--shadow:0 6px 22px rgba(11,37,69,.07)}
 *{box-sizing:border-box}
@@ -85,13 +85,53 @@ details{margin:0 0 14px}details>summary{cursor:pointer;font-weight:700;color:var
 svg text{font-family:inherit}
 footer{color:var(--muted);font-size:.78rem;text-align:center;padding:10px 16px 26px}
 @media(max-width:560px){.drow{grid-template-columns:104px 1fr 62px}h1{font-size:1.4rem}.wrap{padding:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.w3d-banner.on{animation:none}}
+/* Szenario-Auswahl */
+.scs{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:700px){.scs{grid-template-columns:repeat(3,1fr)}}
+.sc{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
+.sc:hover{border-color:var(--blue-2)}.sc.sel{border-color:var(--blue);background:var(--ice);box-shadow:0 0 0 3px rgba(21,101,192,.12)}
+.sc .i{font-size:1.6rem;line-height:1}.sc b{color:var(--navy)}.sc .f{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:700}.sc p{font-size:.86rem;color:var(--muted);margin:0}
+.story{display:grid;gap:8px;grid-template-columns:1fr}@media(min-width:700px){.story{grid-template-columns:repeat(3,1fr)}}
+.story div{background:var(--ice);border-radius:12px;padding:9px 11px;font-size:.88rem}.story div b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+/* 3D-Lagebild */
+.slot3d{position:relative;height:clamp(320px,52vh,560px);border-radius:var(--radius);overflow:hidden;background:#0b2545;margin:0 0 14px;box-shadow:var(--shadow)}
+.slot3d.big{height:100vh;border-radius:0;margin:0}
+.slot3d .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe3f7;text-align:center;padding:24px;font-size:.95rem}
+.w3d{position:absolute;inset:0;font-family:inherit}.w3d canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+.w3d:fullscreen{background:#000}
+.w3d-tags,.w3d-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w3d-tag{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;font:inherit;background:rgba(11,37,69,.78);color:#fff;border-radius:10px;padding:4px 9px;font-size:.78rem;line-height:1.25;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;backdrop-filter:blur(4px);transition:opacity .3s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.w3d-tag span{opacity:.8;font-size:.72rem;font-variant-numeric:tabular-nums}.w3d-tag.live{background:rgba(26,155,108,.86)}.w3d-tag.over{background:rgba(214,69,69,.9)}.w3d-tag.focus{outline:2px solid var(--cyan)}
+.w3d-tag em{display:flex;gap:3px;font-style:normal}.w3d-tag em i{font-style:normal;font-size:.66rem;border-radius:5px;padding:0 5px;background:#fff;color:var(--navy);font-weight:700}.w3d-tag em i.hi{background:#ffd2d2;color:#8e2b2b}.w3d-tag em i.mid{background:#ffe7b3;color:#7a4f00}
+.w3d-tag.hub{background:rgba(255,255,255,.92);color:var(--navy);font-weight:800;pointer-events:none;letter-spacing:.02em}
+.w3d-float{position:absolute;left:0;top:0;font-weight:900;font-size:1.5rem;text-shadow:0 2px 8px rgba(0,0,0,.45)}.w3d-float.up{color:#b8ffcf}.w3d-float.down{color:#ffc2c2}
+.w3d-banner{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:min(92%,680px);background:rgba(11,37,69,.86);color:#fff;border-radius:12px;padding:9px 16px;font-weight:700;text-align:center;backdrop-filter:blur(6px)}
+.w3d-banner.on{animation:w3dban 6.5s ease forwards}@keyframes w3dban{0%{opacity:0;transform:translate(-50%,-10px)}8%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.w3d-btns{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.w3d-btns button{font:inherit;font-size:.78rem;font-weight:700;border:0;border-radius:9px;padding:7px 10px;background:rgba(255,255,255,.88);color:var(--navy);cursor:pointer;min-height:34px}
+.w3d-btns button[aria-pressed=true]{background:var(--navy);color:#fff}
+.w3d-card{position:absolute;left:10px;top:10px;width:min(300px,calc(100% - 20px));background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:.84rem;box-shadow:0 6px 22px rgba(0,0,0,.2)}
+.w3d-card h4{margin:0 22px 4px 0;color:var(--navy);font-size:.95rem}.w3d-card .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--muted);min-width:32px;min-height:32px}
+.w3d-card .rows .r{display:grid;grid-template-columns:96px 1fr 48px;gap:6px;align-items:center;margin:3px 0}.w3d-card .bar{height:8px;background:#e7eef6;border-radius:5px;overflow:hidden}.w3d-card .bar i{display:block;height:100%;background:var(--ok)}.w3d-card .bar i.mid{background:var(--gold)}.w3d-card .bar i.hi{background:var(--bad)}.w3d-card .m{color:var(--muted)}
+.w3d-legend{position:absolute;left:10px;bottom:52px;width:min(320px,calc(100% - 20px));background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:.8rem;box-shadow:0 6px 22px rgba(0,0,0,.2)}
+.w3d-legend ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:3px}.w3d-legend .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.sw.fog{background:#cfd6e2}.sw.rock{background:#8f8778}.sw.thorn{background:#7a1f2b}.sw.gate{background:repeating-linear-gradient(90deg,#d63a2f 0 4px,#fff 4px 8px)}.sw.br{background:#a77a51}.sw.on{background:var(--gold);box-shadow:0 0 6px var(--gold)}.sw.sky{background:linear-gradient(90deg,#7d8894,#9fc4e8)}.sw.hub{background:#ffd76a}
+.stagehud{position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:10px 14px;background:linear-gradient(180deg,rgba(11,37,69,.75),rgba(11,37,69,0));color:#fff;pointer-events:none;z-index:2;flex-wrap:wrap}
+.stagehud b{font-size:1.05rem}.stagehud .g{flex:1;min-width:160px;max-width:420px}.stagehud .gauge{background:rgba(255,255,255,.25)}
+.demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
 </style>
 </head>
 <body>
 <div id="app"><div class="wrap"><p>Lade …</p></div></div>
 <script src="mqtt.min.js"></script>
 <script src="engine.js"></script>
+<!-- Szenarien: Für ein neues Szenario hier eine Zeile ergänzen (und in scenarios/index.json für die Tests) -->
+<script src="scenarios/kurswechsel.js"></script>
+<script src="scenarios/tafel.js"></script>
+<script src="scenarios/hitzenetz.js"></script>
+<script src="bot.js"></script>
+<script src="world3d.js"></script>
 <script>
 (function(){
 'use strict';
@@ -104,12 +144,16 @@ const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
 const rid=n=>{let s='';const a='abcdefghijkmnpqrstuvwxyz23456789';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s;};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 
-let mode=P.has('host')?'host':(P.get('lobby')?'player':'home');
+let mode=P.has('demo')?'demo':P.has('host')?'host':P.has('stage')?'stage':(P.get('lobby')?'player':'home');
 let lobby=(P.get('lobby')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 let S=null,client=null,conn='wait',connMsg='',me=null,seen={},lastHtml='';
-const ui={picks:[],haltung:0,live:[],key:'',sent:false,reveal:false,open:{},confirm:'',err:''};
+const ui={picks:[],haltung:0,live:[],key:'',sent:false,reveal:false,open:{},confirm:'',err:'',sc:P.get('sc')||LS.get('opk_sc')||'kurswechsel',show3d:mode==='host'||mode==='stage'||mode==='demo'||LS.get('opk_3d')===true,policy:P.get('weg')||'klug',auto:false};
+if(!E.scenario(ui.sc))ui.sc=E.scenarios()[0].id;
 const base=()=> 'opkurs/v1/'+lobby;
 const joinUrl=()=>location.origin+location.pathname+'?lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):'');
+const stageUrl=()=>location.origin+location.pathname+'?stage=1&lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):'');
+const X=()=>E.sc(S||{sc:ui.sc});
+const TX=()=>X().TXT;
 
 /* ------------------------------------------------------------ Netzwerk */
 function open(bi,onMsg,onUp,onFail){
@@ -123,7 +167,7 @@ function open(bi,onMsg,onUp,onFail){
   c.on('close',()=>{if(up){conn='off';render();}else fail();});
   c.on('error',()=>{if(!up)fail();});
 }
-function pub(topic,obj,retain){if(client&&client.connected)client.publish(base()+'/'+topic,JSON.stringify(obj),{qos:1,retain:!!retain});}
+function pub(topic,obj,retain){if(mode==='demo')return;if(client&&client.connected)client.publish(base()+'/'+topic,JSON.stringify(obj),{qos:1,retain:!!retain});}
 
 /* --- Moderation */
 function hostStart(){
@@ -133,7 +177,7 @@ function hostStart(){
     const b=fixed?Math.min(BROKERS.length-1,+lobby.slice(-1)||0):bi;
     if(!fixed){lobby='';for(let i=0;i<4;i++)lobby+=ABC[Math.floor(Math.random()*ABC.length)];lobby+=b;}
     open(b,hostMsg,c=>{
-      if(!S){S=LS.get('opk_host_'+lobby)||E.newGame(lobby);history.replaceState(null,'','?host=1&lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):''));LS.set('opk_last_host',lobby);}
+      if(!S){S=LS.get('opk_host_'+lobby)||E.newGame(lobby,ui.sc);history.replaceState(null,'','?host=1&lobby='+lobby+(CUSTOM?'&broker='+encodeURIComponent(CUSTOM):''));LS.set('opk_last_host',lobby);}
       c.subscribe([base()+'/act/+',base()+'/hb/+'],{qos:1});push();
     },()=>tryB(bi+1));
   };
@@ -151,60 +195,98 @@ function hostMsg(topic,m){
   else if(m.t==='choice')E.setChoice(S,pid,m.c||{});
   push();
 }
-function push(){S.seq=(S.seq||0)+1;S.ts=Date.now();LS.set('opk_host_'+lobby,S);pub('state',S,true);render();}
+function push(){S.seq=(S.seq||0)+1;S.ts=Date.now();if(mode==='host'){LS.set('opk_host_'+lobby,S);pub('state',S,true);}render();}
 
-/* --- Teilnehmende */
-function playerStart(){
-  me=LS.get('opk_me_'+lobby)||{pid:rid(12),name:''};
+/* --- Teilnehmende und Bühne (nur zuschauen) */
+function playerStart(watch){
+  if(!watch)me=LS.get('opk_me_'+lobby)||{pid:rid(12),name:''};
   const bi=Math.min(BROKERS.length-1,+lobby.slice(-1)||0);
   open(bi,(t,m)=>{
     if(!m||m.code!==lobby)return;
     S=m;
-    if((S.kick||[]).indexOf(me.pid)>=0){me={pid:rid(12),name:''};LS.del('opk_me_'+lobby);}
-    else if(me.name&&!S.players[me.pid])sendJoin();
+    if(!watch){
+      if((S.kick||[]).indexOf(me.pid)>=0){me={pid:rid(12),name:''};LS.del('opk_me_'+lobby);}
+      else if(me.name&&!S.players[me.pid])sendJoin();
+    }
     render();
-  },c=>{c.subscribe(base()+'/state',{qos:1});if(me.name)sendJoin();},()=>{conn='fail';connMsg='Keine Verbindung zur Lobby. Prüfe Link und Internetverbindung und lade die Seite neu.';render();});
-  setInterval(()=>{if(me&&me.name)pub('hb/'+me.pid,{t:'hb'});},20000);
+  },c=>{c.subscribe(base()+'/state',{qos:1});if(!watch&&me.name)sendJoin();},()=>{conn='fail';connMsg='Keine Verbindung zur Lobby. Prüfe Link und Internetverbindung und lade die Seite neu.';render();});
+  if(!watch)setInterval(()=>{if(me&&me.name)pub('hb/'+me.pid,{t:'hb'});},20000);
 }
 function sendJoin(){pub('act/'+me.pid,{t:'join',name:me.name});}
+
+/* --- Erzählmodus: lokale Partie mit Bots, ohne Lobby */
+function demoStart(){
+  const id=E.scenario(P.get('demo'))?P.get('demo'):ui.sc;
+  S=E.newGame('DEMO0',id);
+  const n=Math.max(4,Math.min(30,+P.get('n')||12));
+  for(let i=0;i<n;i++)E.addPlayer(S,'bot'+i+'demo0000','Bot '+(i+1));
+  E.startGame(S);S.order.forEach(pid=>{const r=E.getRole(S.players[pid].role,S);S.players[pid].name=r.person.split(',')[0];S.players[pid].ready=true;});
+  conn='on';render();
+}
+function demoStep(){
+  if(S.phase==='brief'||(S.phase==='play'&&S.step==='ergebnis')){if(S.round>=X().ROUNDS){S.phase='end';}else E.startRound(S);}
+  else if(S.phase==='play'&&S.step==='lage'){S.step='aktion';S.order.forEach(pid=>E.setChoice(S,pid,Bot.choose(E,S,pid,Math.random,ui.policy)));}
+  else if(S.phase==='play'&&S.step==='aktion')E.resolveRound(S);
+  render();
+}
+let autoT=null;
+function demoAuto(on){ui.auto=on;clearInterval(autoT);if(on)autoT=setInterval(()=>{if(S.phase==='end'){demoAuto(false);render();return;}demoStep();},S&&S.step==='lage'?5500:4500);}
+
+/* ------------------------------------------------------------ 3D-Lagebild */
+const W3={inst:null,box:null,state:'off',err:''};
+function slot3d(cls){return `<div class="slot3d ${cls||''}" id="slot3d"></div>`;}
+function mount3d(){
+  const slot=document.getElementById('slot3d');
+  if(!slot){if(W3.inst)W3.inst.pause(true);return;}
+  if(!W3.box){W3.box=document.createElement('div');W3.box.style.cssText='position:absolute;inset:0';}
+  if(W3.box.parentNode!==slot)slot.appendChild(W3.box);
+  if(W3.state==='off'){
+    if(!window.World3D||!World3D.supported()){W3.state='fail';W3.err='Dieses Gerät oder dieser Browser kann kein 3D (WebGL) darstellen. Das Spiel funktioniert trotzdem.';}
+    else{W3.state='load';World3D.load().then(()=>{try{W3.inst=World3D.create(W3.box,{quality:mode==='player'?'mittel':(P.get('q')||undefined)});W3.state='on';W3.inst.update(S,X(),{reveal:ui.reveal,initial:true});}catch(e){console.error(e);W3.state='fail';W3.err='Das 3D-Lagebild konnte nicht gestartet werden.';}render(true);}).catch(()=>{W3.state='fail';W3.err='Babylon.js konnte nicht geladen werden (Internet oder Firewall?). Das Spiel funktioniert trotzdem.';render(true);});}
+  }
+  let msg=slot.querySelector('.msg');
+  if(W3.state!=='on'){if(!msg){msg=document.createElement('div');msg.className='msg';slot.appendChild(msg);}msg.textContent=W3.state==='load'?'3D-Lagebild wird geladen …':W3.err;}
+  else{if(msg)msg.remove();W3.inst.pause(false);W3.inst.resize();if(S)W3.inst.update(S,X(),{reveal:ui.reveal});}
+}
 
 /* ------------------------------------------------------------ Bausteine */
 const lvlCls=v=>v>=65?'hi':v>=40?'mid':'lo';
 function hud(showBudget){
-  const u=E.total(S),ok=u>=E.GOAL;
+  const x=X(),t=x.TXT,u=E.total(S),ok=u>=x.GOAL,pc=Math.round(x.GOAL/x.TOTAL*100);
   return `<div class="hud">
-  <div class="stat"><div class="l">Nutzung von Lotse · Ziel 56 von 70 (80 %)</div><div class="v">${u} <small>von 70 · ${Math.round(u/70*100)} %</small></div><div class="gauge ${ok?'ok':''}"><i style="width:${u/70*100}%"></i><u title="Ziel 80 %"></u></div></div>
-  <div class="stat"><div class="l">Vertrauen im Haus</div><div class="v ${S.T<40?'hi':''}">${S.T}<small> / 100</small></div></div>
-  <div class="stat"><div class="l">Systemqualität</div><div class="v ${S.Q<50?'hi':''}">${S.Q}<small> / 100</small></div></div>
-  <div class="stat"><div class="l">Budget</div><div class="v">${showBudget?S.budget:'–'}<small>${showBudget?' Punkte':' (Change-Team)'}</small></div></div></div>`;
+  <div class="stat"><div class="l">${esc(t.users)} · Ziel ${x.GOAL} von ${x.TOTAL} (${pc} %)</div><div class="v">${u} <small>von ${x.TOTAL} · ${Math.round(u/x.TOTAL*100)} %</small></div><div class="gauge ${ok?'ok':''}"><i style="width:${u/x.TOTAL*100}%"></i><u title="Ziel ${pc} %" style="left:${pc}%"></u></div></div>
+  <div class="stat"><div class="l">${esc(t.T)}</div><div class="v ${S.T<40?'hi':''}">${S.T}<small> / 100</small></div></div>
+  <div class="stat"><div class="l">${esc(t.Q)}</div><div class="v ${S.Q<50?'hi':''}">${S.Q}<small> / 100</small></div></div>
+  <div class="stat"><div class="l">Budget</div><div class="v">${showBudget?S.budget:'–'}<small>${showBudget?' Punkte':' ('+esc(t.team)+')'}</small></div></div></div>`;
 }
 function timeline(){
-  return '<div class="tl">'+[1,2,3,4,5,6].map(r=>`<div class="${r===S.round?'now':r<S.round?'done':''}"><b>${E.RN[r].w}</b>${E.RN[r].ph}: ${E.RN[r].t}</div>`).join('')+'</div>';
+  const x=X();let h='<div class="tl">';for(let r=1;r<=x.ROUNDS;r++)h+=`<div class="${r===S.round?'now':r<S.round?'done':''}"><b>${esc(x.RN[r].w)}</b>${esc(x.RN[r].ph)}: ${esc(x.RN[r].t)}</div>`;return h+'</div>';
 }
 function deptBars(){
-  return '<div class="card"><h2>Abteilungen</h2>'+E.ALL.map(id=>{const d=S.d[id],D=E.DEPTS[id];const dl=S.res&&S.step==='ergebnis'?S.res.by[id].d:0;
-    return `<div class="drow"><div>${D.icon} ${esc(D.kurz)}<br>${d.live?'<span class="tag live">live</span>':'<span class="tag">nicht live</span>'}</div><div class="bar"><i style="width:${d.users/D.n*100}%"></i></div><div class="n">${d.users}/${D.n}${dl?` <span class="${dl>0?'lo':'hi'}">${dl>0?'+':''}${dl}</span>`:''}</div></div>`;}).join('')+'</div>';
+  const x=X(),t=x.TXT;
+  return `<div class="card"><h2>${esc(t.einheiten)}</h2>`+x.ALL.map(id=>{const d=S.d[id],D=x.DEPTS[id];const dl=S.res&&S.step==='ergebnis'?S.res.by[id].d:0;
+    return `<div class="drow"><div>${D.icon} ${esc(D.kurz)}<br>${d.live?`<span class="tag live">${esc(t.live)}</span>`:`<span class="tag">${esc(t.notLive)}</span>`}</div><div class="bar"><i style="width:${d.users/D.n*100}%"></i></div><div class="n">${d.users}/${D.n}${dl?` <span class="${dl>0?'lo':'hi'}">${dl>0?'+':''}${dl}</span>`:''}</div></div>`;}).join('')+'</div>';
 }
 function flags(){
-  const f=S.f,x=(on,t)=>`<span class="flag ${on?'y':''}">${on?'✓':'○'} ${t}</span>`;
-  return '<div class="card"><h2>Rahmen und Regeln</h2><div class="chips">'+x(f.bv,'Betriebsvereinbarung')+x(f.zusage,'Zusage: keine Leistungskontrolle')+x(f.rechte,'Rollen & Rechte')+x(f.regeln,'KI-Regeln')+x(f.dsfa,'Datenschutz-Folgenabschätzung')+x(f.poki,'KI-Assistent abgesichert')+x(f.migr,'Daten bereinigt')+x(f.rollback,'Rollback-Plan')+x(f.zeit,'Übungszeit')+x(f.keyUsers>0,'Key User: '+f.keyUsers)+x(f.alt,'Altsysteme abgeschaltet')+'</div></div>';
+  const f=S.f,x=(on,t)=>`<span class="flag ${on?'y':''}">${on?'✓':'○'} ${esc(t)}</span>`;
+  return '<div class="card"><h2>Rahmen und Regeln</h2><div class="chips">'+X().FLAGS.map(([k,l])=>k==='keyUsers'?x(f.keyUsers>0,l+': '+f.keyUsers):x(!!f[k],l)).join('')+'</div></div>';
 }
 function eventCard(){
   if(!S.ev)return'';
-  return `<div class="card hl"><span class="tag gold">${esc(E.RN[S.round].w)} · Lage</span><h2 style="margin-top:6px">${esc(S.ev.titel)}</h2><p>${esc(S.ev.text)}</p><p class="small muted"><b>Folge:</b> ${esc(S.ev.folge)}</p></div>`;
+  return `<div class="card hl"><span class="tag gold">${esc(X().RN[S.round].w)} · Lage</span><h2 style="margin-top:6px">${esc(S.ev.titel)}</h2><p>${esc(S.ev.text)}</p><p class="small muted"><b>Folge:</b> ${esc(S.ev.folge)}</p></div>`;
 }
 function resultCard(){
-  const r=S.res;if(!r)return'';
-  return `<div class="card hl"><span class="tag live">${esc(E.RN[r.r].w)} · Ergebnis</span><h2 style="margin-top:6px">${r.users} von 70 nutzen Lotse ${r.delta?`(<span class="${r.delta>0?'lo':'hi'}">${r.delta>0?'+':''}${r.delta}</span>)`:''}</h2><ul class="log">${r.lines.map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')||'<li>Es wurde nichts unternommen.</li>'}</ul></div>`;
+  const r=S.res,x=X();if(!r)return'';
+  return `<div class="card hl"><span class="tag live">${esc(x.RN[r.r].w)} · Ergebnis</span><h2 style="margin-top:6px">${r.users} von ${x.TOTAL} ${esc(x.TXT.usersShort)} ${r.delta?`(<span class="${r.delta>0?'lo':'hi'}">${r.delta>0?'+':''}${r.delta}</span>)`:''}</h2><ul class="log">${r.lines.map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')||'<li>Es wurde nichts unternommen.</li>'}</ul></div>`;
 }
 function logCard(n){
   return `<details ${ui.open.log?'open':''} data-d="log"><summary>Logbuch</summary><ul class="log">${S.log.slice(-n).reverse().map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul></details>`;
 }
 function cast(){
-  return `<details ${ui.open.cast?'open':''} data-d="cast"><summary>Wer ist wer? (${S.order.length})</summary>`+S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role);return `<div class="pl"><span>${r?r.icon:''}</span><span><b>${esc(p.name)}</b> ${r?'· '+esc(r.titel)+' ('+esc(r.person)+')':''}</span><span></span></div>`;}).join('')+'</details>';
+  return `<details ${ui.open.cast?'open':''} data-d="cast"><summary>Wer ist wer? (${S.order.length})</summary>`+S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role,S);return `<div class="pl"><span>${r?r.icon:''}</span><span><b>${esc(p.name)}</b> ${r?'· '+esc(r.titel)+' ('+esc(r.person)+')':''}</span><span></span></div>`;}).join('')+'</details>';
 }
 function chart(series,max,goal,labels){
-  const W=560,H=190,L=34,B=24,T=10,R=10,n=6;const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-v/max);
+  const W=560,H=190,L=34,B=24,T=10,R=10,n=X().ROUNDS;const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-v/max);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" style="width:100%;height:auto">`;
   for(let i=0;i<=n;i++)s+=`<line x1="${x(i)}" y1="${T}" x2="${x(i)}" y2="${H-B}" stroke="#e6edf5"/><text x="${x(i)}" y="${H-7}" font-size="11" text-anchor="middle" fill="#5b6b7f">${i===0?'Start':'R'+i}</text>`;
   s+=`<text x="${L-6}" y="${y(max)+4}" font-size="11" text-anchor="end" fill="#5b6b7f">${max}</text><text x="${L-6}" y="${y(0)+4}" font-size="11" text-anchor="end" fill="#5b6b7f">0</text>`;
@@ -212,132 +294,163 @@ function chart(series,max,goal,labels){
   series.forEach(se=>{const pts=se.v.map((v,i)=>v==null?null:[x(i+se.off),y(v)]).filter(Boolean);if(!pts.length)return;s+=`<polyline fill="none" stroke="${se.c}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${se.c}"/>`).join('');});
   return s+'</svg>'+(labels?`<p class="small muted">${labels}</p>`:'');
 }
+function storyCard(x){
+  const s=x.STORY;if(!s)return'';
+  return `<div class="card"><h2>Die doppelte Geschichte</h2><p class="small muted">Jede Runde erzählt zwei Ebenen: das Thema und wie Mensch und KI es gemeinsam angehen.</p><div class="story"><div><b>Mensch</b>${esc(s.mensch)}</div><div><b>Nebel</b>${esc(s.nebel)}</div><div><b>KI als Werkzeug</b>${esc(s.ki)}</div><div><b>Mensch entscheidet</b>${esc(s.entscheidet)}</div><div><b>Wirkung</b>${esc(s.wirkung)}</div><div><b>Werkzeug für alle</b>${esc(s.werkzeug)}</div></div></div>`;
+}
 function scenario(){
-  return `<div class="card"><h2>Die Ausgangslage</h2>
-  <p>Die <b>Hafenstern Gebäudetechnik GmbH</b> plant und baut Heizungs- und Klimaanlagen. 70 Menschen arbeiten hier. Kundendaten liegen in zwölf Excel-Listen, in Postfächern und in Köpfen.</p>
-  <p>Ein kleines Team hat in den letzten Wochen einen MVP gebaut: <b>„Lotse“</b>, ein CRM mit KI-Assistent, der Kundenmails und Angebotstexte vorschlägt. Die Geschäftsführung hat entschieden: <b>In zwölf Wochen sollen mindestens 80 % der Belegschaft (56 von 70) wirklich mit Lotse arbeiten.</b></p>
-  <table><tr><th>Abteilung</th><th class="num">Personen</th></tr>${E.ALL.map(id=>`<tr><td>${E.DEPTS[id].icon} ${esc(E.DEPTS[id].name)}</td><td class="num">${E.DEPTS[id].n}</td></tr>`).join('')}</table></div>
+  const x=X(),t=x.TXT;
+  return `<div class="card"><h2>${x.icon} Die Ausgangslage: ${esc(x.titel)}</h2>${x.INTRO.map(p=>`<p>${p}</p>`).join('')}
+  <table><tr><th>${esc(t.einheit)}</th><th class="num">Personen</th></tr>${x.ALL.map(id=>`<tr><td>${x.DEPTS[id].icon} ${esc(x.DEPTS[id].name)}</td><td class="num">${x.DEPTS[id].n}</td></tr>`).join('')}</table></div>
+  ${storyCard(x)}
   <div class="card"><h2>So läuft eine Runde</h2>
-  <p><b>1. Lage:</b> Ein Ereignis trifft die Firma. Ihr sprecht darüber, jede Person in ihrer Rolle.</p>
-  <p><b>2. Aktion:</b> Alle entscheiden verdeckt in der App. Das Change-Team wählt Maßnahmen und teilt sich ein knappes Budget. Die Mitarbeitenden wählen, wie sie sich verhalten.</p>
-  <p><b>3. Ergebnis:</b> Die Simulation zeigt, wer Lotse jetzt nutzt und was die Entscheidungen bewirkt haben.</p>
-  <p class="muted small">Hinter jedem Widerstand steckt eine von vier Ursachen: Nicht-Wissen, Nicht-Können, Nicht-Wollen oder Nicht-Dürfen. Eine Maßnahme wirkt nur, wenn sie zur Ursache passt. Die Ursachen sind verdeckt. Wer sie finden will, muss fragen und zuhören.</p></div>`;
+  <p><b>1. Lage:</b> Ein Ereignis passiert. Ihr sprecht darüber, jede Person in ihrer Rolle.</p>
+  <p><b>2. Aktion:</b> Alle entscheiden verdeckt in der App. Das ${esc(t.team)} wählt Maßnahmen und teilt sich ein knappes Budget. Die ${esc(t.menschen)} wählen, wie sie sich verhalten.</p>
+  <p><b>3. Ergebnis:</b> Die Simulation zeigt, wer jetzt mitmacht und was die Entscheidungen bewirkt haben. Im 3D-Lagebild gehen die Menschen über die Brücken.</p>
+  <p class="muted small">Hinter jedem Widerstand steckt eine von vier Ursachen: Nicht-Wissen, Nicht-Können, Nicht-Wollen oder Nicht-Dürfen. Eine Maßnahme wirkt nur, wenn sie zur Ursache passt. Die Ursachen liegen im Nebel. Wer sie finden will, muss fragen und zuhören.</p></div>`;
 }
 function roleCard(p,full){
-  const r=E.getRole(p.role);if(!r)return'';
-  let h=`<div class="card dark"><span class="pill">Deine Rolle · nur für dich</span><h2 style="margin-top:8px">${r.icon} ${esc(r.titel)}</h2><p><b>${esc(r.person)}</b> · ${esc(E.DEPTS[r.dept].name)}</p><p>${esc(r.wer)}</p>`;
+  const r=E.getRole(p.role,S),x=X();if(!r)return'';
+  let h=`<div class="card dark"><span class="pill">Deine Rolle · nur für dich</span><h2 style="margin-top:8px">${r.icon} ${esc(r.titel)}</h2><p><b>${esc(r.person)}</b> · ${esc(x.DEPTS[r.dept].name)}</p><p>${esc(r.wer)}</p>`;
   if(r.team==='change'){
     h+=`<h3>Dein Auftrag</h3><p>${esc(r.auftrag)}</p><p class="small"><b>Merke:</b> ${esc(r.tipp)}</p>`;
-    if(p.extra&&p.extra.length)h+=`<p class="small"><b>Du vertrittst zusätzlich:</b> ${p.extra.map(x=>esc(E.ROLES[x].titel)).join(', ')}. Deren Maßnahmen stehen dir zur Verfügung.</p>`;
-    h+=`<p class="small">Du hast pro Runde <b>${p.slots} ${p.slots>1?'Maßnahmen':'Maßnahme'}</b>. Das Budget teilt ihr euch im Change-Team.</p>`;
+    if(p.extra&&p.extra.length)h+=`<p class="small"><b>Du vertrittst zusätzlich:</b> ${p.extra.map(k=>esc(x.ROLES[k].titel)).join(', ')}. Deren Maßnahmen stehen dir zur Verfügung.</p>`;
+    h+=`<p class="small">Du hast pro Runde <b>${p.slots} ${p.slots>1?'Maßnahmen':'Maßnahme'}</b>. Das Budget teilt ihr euch im ${esc(x.TXT.team)}.</p>`;
   }else{
-    h+=`<h3>Dein eigentliches Problem (verdeckt): ${E.BN[r.bar]}</h3><p>${esc(r.problem)}</p><h3>So klingst du</h3>${r.saetze.map(s=>`<p class="quote">${esc(s)}</p>`).join('')}<p class="small"><b>Regel:</b> Nenne dein Problem nie beim Namen („Ich will nicht“). Rede so, wie deine Rolle reden würde. Das Change-Team muss selbst darauf kommen. Wenn sie gezielt fragen, antworte ehrlich in deiner Rolle.</p><h3>Wann du an Bord gehst</h3><p>${esc(r.bord)}</p>`;
+    h+=`<h3>Dein eigentliches Problem (verdeckt): ${E.BN[r.bar]}</h3><p>${esc(r.problem)}</p><h3>So klingst du</h3>${r.saetze.map(s=>`<p class="quote">${esc(s)}</p>`).join('')}<p class="small"><b>Regel:</b> Nenne dein Problem nie beim Namen („Ich will nicht“). Rede so, wie deine Rolle reden würde. Das ${esc(x.TXT.team)} muss selbst darauf kommen. Wenn sie gezielt fragen, antworte ehrlich in deiner Rolle.</p><h3>Wann du an Bord gehst</h3><p>${esc(r.bord)}</p>`;
   }
   if(full)h+=`<h3>Deine persönlichen Ziele</h3>${r.ziele.map(z=>`<p class="small">◎ ${esc(z.t)}</p>`).join('')}`;
   return h+'</div>';
 }
 function briefCard(pid){
-  const b=E.brief(S,pid),p=S.players[pid],r=E.getRole(p.role);if(!b)return'';
+  const b=E.brief(S,pid),p=S.players[pid],r=E.getRole(p.role,S);if(!b)return'';
   if(r.team==='change')return `<div class="card dark"><span class="pill">Dein Auftrag in dieser Runde</span><p style="margin-top:8px">${esc(b.text)}</p></div>`;
   const d=S.d[r.dept];
   return `<div class="card dark"><span class="pill">Dein Auftrag in dieser Runde · nur für dich</span><h2 style="margin-top:8px">Deine Haltung: ${esc(b.stufe)}</h2><p>${esc(b.text)}</p>${b.live?`<p class="small">${esc(b.live)}</p>`:''}
-  <h3 style="margin-top:10px">Hürden in deiner Abteilung</h3>${E.BK.map(k=>`<div class="bmini b-${lvlCls(d.b[k])}"><span>${k===r.bar?'<b>'+E.BN[k]+'</b>':E.BN[k]}</span><span class="bar"><i style="width:${d.b[k]}%"></i></span><span>${d.b[k]}</span></div>`).join('')}
+  <h3 style="margin-top:10px">Hürden in deiner ${esc(X().TXT.einheit)}</h3>${E.BK.map(k=>`<div class="bmini b-${lvlCls(d.b[k])}"><span>${k===r.bar?'<b>'+E.BN[k]+'</b>':E.BN[k]}</span><span class="bar"><i style="width:${d.b[k]}%"></i></span><span>${d.b[k]}</span></div>`).join('')}
   <p class="small">Fett markiert ist dein eigenes Anliegen. Passende Haltung in der App: ${esc(b.haltung)}.</p></div>`;
 }
 function insights(){
-  return `<div class="card"><h2>Erkenntnisse des Change-Teams</h2>${S.ins.length?'<ul class="log">'+S.ins.slice().reverse().slice(0,12).map(i=>`<li class="act"><span class="tag">R${i.r}</span> ${esc(i.txt)}</li>`).join('')+'</ul>':'<p class="muted small">Noch keine. Erkenntnisse entstehen durch Kaffee-Runden, Interviews, Puls-Checks und wenn Mitarbeitende ihr Anliegen offiziell ansprechen. Vieles erfahrt ihr schneller im direkten Gespräch.</p>'}</div>`;
+  return `<div class="card"><h2>Erkenntnisse: ${esc(X().TXT.team)}</h2>${S.ins.length?'<ul class="log">'+S.ins.slice().reverse().slice(0,12).map(i=>`<li class="act"><span class="tag">R${i.r}</span> ${esc(i.txt)}</li>`).join('')+'</ul>':'<p class="muted small">Noch keine. Erkenntnisse entstehen durch Zuhören, Gespräche, Umfragen und wenn Menschen ihr Anliegen offen ansprechen. Vieles erfahrt ihr schneller im direkten Gespräch.</p>'}</div>`;
 }
-const GRP={CT:'Für alle im Change-Team',CL:'Change-Lead',GF:'Geschäftsführung',IT:'IT',PO:'Product Owner',HR:'Personalentwicklung',DSB:'Datenschutz',BR:'Betriebsrat',DEPT:'Dein Verhalten in dieser Runde',LEAD:'Als Leitung deiner Abteilung'};
 const HALT=['','Ablehnung','Skepsis','Abwarten','Offenheit','Überzeugung'];
 function actionPanel(pid){
-  const p=S.players[pid],r=E.getRole(p.role),av=E.available(S,p),isCT=r.team==='change';
+  const x=X(),t=x.TXT,p=S.players[pid],r=E.getRole(p.role,S),av=E.available(S,p),isCT=r.team==='change';
   const done=S.choices[pid]&&S.choices[pid].done;
-  const cost=ui.picks.reduce((s,x)=>s+E.A[x.a].c,0);
+  const cost=ui.picks.reduce((s,q)=>s+x.A[q.a].c,0);
   let h=`<div class="card hl"><h2>Deine Entscheidung</h2>`;
   if(isCT)h+=`<p class="small muted">Wähle ${p.slots>1?'bis zu '+p.slots+' Maßnahmen':'eine Maßnahme'}. Gemeinsames Budget: <b>${S.budget}</b> Punkte${cost?', deine Auswahl kostet <b>'+cost+'</b>':''}. Sprecht euch ab: Wenn das Budget nicht reicht, verfällt die Maßnahme.</p>`;
   else h+=`<p class="small muted">Wähle, wie du dich in dieser Runde verhältst, und gib deine Haltung an.</p>`;
   let last='';
-  ['CL','GF','IT','PO','HR','DSB','BR','CT','LEAD','DEPT'].forEach(g=>{
-    av.filter(a=>E.A[a].r===g).forEach(a=>{const A=E.A[a],sel=ui.picks.find(x=>x.a===a);
-      if(g!==last){h+=`<div class="grp">${GRP[g]}</div>`;last=g;}
+  Object.keys(x.GRP).forEach(g=>{
+    av.filter(a=>x.A[a].r===g).forEach(a=>{const A=x.A[a],sel=ui.picks.find(q=>q.a===a);
+      if(g!==last){h+=`<div class="grp">${esc(x.GRP[g])}</div>`;last=g;}
       h+=`<div class="acard ${sel?'sel':''}" data-a="pick" data-v="${a}"><div class="h"><span>${sel?'☑':'☐'} ${esc(A.n)}</span>${isCT?`<span class="c ${A.c?'':'free'}">${A.c?A.c+' Punkte':'kostenlos'}</span>`:''}</div><p>${esc(A.d)}</p>`;
-      if(sel&&A.tg)h+=`<div class="chips" style="margin-top:8px">${E.OPS.filter(id=>isCT||id!==r.dept).map(id=>`<button class="chip ${sel.t===id?'sel':''}" data-a="tgt" data-v="${a}|${id}">${E.DEPTS[id].icon} ${esc(E.DEPTS[id].kurz)}</button>`).join('')}</div>`;
+      if(sel&&A.tg)h+=`<div class="chips" style="margin-top:8px">${x.OPS.filter(id=>isCT||id!==r.dept).map(id=>`<button class="chip ${sel.t===id?'sel':''}" data-a="tgt" data-v="${a}|${id}">${x.DEPTS[id].icon} ${esc(x.DEPTS[id].kurz)}</button>`).join('')}</div>`;
       h+='</div>';});
   });
-  if(p.acts.indexOf('CL')>=0&&S.round>=3){
-    const nl=E.OPS.filter(id=>!S.d[id].live),cap=14+8*S.f.keyUsers;
-    h+=`<div class="grp">Live-Schaltung (deine Entscheidung als Change-Lead)</div><p class="small muted">Welche Abteilungen gehen in dieser Runde live? Support-Kapazität ohne Hypercare: <b>${cap}</b> Personen pro Runde (Hypercare: +20). Wer mehr live schaltet, überlastet den Support.</p>`;
-    h+=nl.length?`<div class="chips">${nl.map(id=>`<button class="chip ${ui.live.indexOf(id)>=0?'sel':''}" data-a="live" data-v="${id}">${E.DEPTS[id].icon} ${esc(E.DEPTS[id].kurz)} (${E.DEPTS[id].n})</button>`).join('')}</div><p class="small">Ausgewählt: <b>${ui.live.reduce((s,id)=>s+E.DEPTS[id].n,0)}</b> Personen</p>`:'<p class="small">Alle Abteilungen sind live.</p>';
+  if(E.canLive(S,p)){
+    const nl=x.OPS.filter(id=>!S.d[id].live),cap=E.capacityBase(S);
+    h+=`<div class="grp">${esc(t.liveGroup)}</div><p class="small muted">${esc(t.liveHelp)} Unterstützung pro Runde: <b>${cap}</b> Personen (Sprechstunde oder Hypercare: +20). Wer mehr startet, überlastet den ${esc(t.support)}.</p>`;
+    h+=nl.length?`<div class="chips">${nl.map(id=>`<button class="chip ${ui.live.indexOf(id)>=0?'sel':''}" data-a="live" data-v="${id}">${x.DEPTS[id].icon} ${esc(x.DEPTS[id].kurz)} (${x.DEPTS[id].n})</button>`).join('')}</div><p class="small">Ausgewählt: <b>${ui.live.reduce((s,id)=>s+x.DEPTS[id].n,0)}</b> Personen</p>`:`<p class="small">Alle ${esc(t.einheiten)} sind ${esc(t.live)}.</p>`;
   }
-  if(!isCT)h+=`<div class="grp">Deine Haltung zu Lotse in dieser Runde</div><div class="halt">${[1,2,3,4,5].map(i=>`<button class="chip ${ui.haltung===i?'sel':''}" data-a="halt" data-v="${i}"><b>${i}</b><br>${HALT[i]}</button>`).join('')}</div>`;
+  if(!isCT)h+=`<div class="grp">${esc(t.haltungFrage)}</div><div class="halt">${[1,2,3,4,5].map(i=>`<button class="chip ${ui.haltung===i?'sel':''}" data-a="halt" data-v="${i}"><b>${i}</b><br>${HALT[i]}</button>`).join('')}</div>`;
   if(ui.err)h+=`<p class="hi small">${esc(ui.err)}</p>`;
   h+=`<p style="margin-top:14px"><button class="btn big" data-a="send">${done?'Entscheidung ändern und erneut abgeben':'Entscheidung abgeben'}</button></p>`;
   if(done)h+=`<p class="lo center">✓ Abgegeben. Du kannst bis zur Auswertung noch ändern.</p>`;
   return h+'</div>';
 }
 function endCards(pid){
-  const o=E.outcome(S);
+  const x=X(),t=x.TXT,o=E.outcome(S);
   let h=`<div class="out ${o.k}"><h1>${esc(o.titel)}</h1><p>${esc(o.text)}</p></div>`;
-  if(pid){const p=S.players[pid],g=E.goals(S,pid),r=E.getRole(p.role);
+  if(pid){const p=S.players[pid],g=E.goals(S,pid),r=E.getRole(p.role,S);
     h+=`<div class="card"><h2>${r.icon} Deine persönliche Bilanz als ${esc(r.titel)}</h2>${g.map(z=>`<p>${z.ok?'<span class="lo">✓ erreicht</span>':'<span class="hi">✗ verfehlt</span>'} · ${esc(z.t)}</p>`).join('')}</div>`;}
-  h+=`<div class="card"><h2>Nutzung über die zwölf Wochen</h2>${chart([{v:[0].concat(S.hist.map(x=>x.users)),off:0,c:'#1565c0'}],70,56)}</div>`;
-  if(S.hist.some(x=>x.halt!=null))h+=`<div class="card"><h2>Eure Veränderungskurve</h2>${chart([{v:S.hist.map(x=>x.halt),off:1,c:'#03b5c9'}],5,0,'Durchschnittliche Haltung aller Mitarbeitenden-Rollen je Runde (1 Ablehnung bis 5 Überzeugung). Vergleicht den Verlauf mit der Veränderungskurve aus Mission 1.')}</div>`;
-  h+=`<div class="card"><h2>Auflösung: die verdeckten Hürden</h2><p class="small muted">Startwert → Endwert. Rot ab 65, gelb ab 40.</p><div style="overflow-x:auto"><table><tr><th>Abteilung</th>${E.BK.map(k=>`<th class="num">${E.BN[k]}</th>`).join('')}<th class="num">Nutzung</th></tr>${E.OPS.map(id=>{const D=E.DEPTS[id],d=S.d[id];return `<tr><td>${D.icon} ${esc(D.kurz)}${S.f.overrun[id]?' <span class="tag bad">überrollt</span>':''}</td>${E.BK.map((k,i)=>`<td class="num"><span class="${lvlCls(D.b[i])}">${D.b[i]}</span> → <span class="${lvlCls(d.b[k])}">${d.b[k]}</span></td>`).join('')}<td class="num">${d.users}/${D.n}</td></tr>`;}).join('')}</table></div></div>`;
-  const used=Object.keys(S.used).map(k=>{const [a,t]=k.split(':');return {a,t,n:S.used[k]};}).filter(x=>['DEPT','LEAD'].indexOf(E.A[x.a].r)<0);
-  h+=`<div class="card"><h2>Maßnahmen-Protokoll des Change-Teams</h2>${used.length?'<div class="chips">'+used.map(x=>`<span class="flag y">${esc(E.A[x.a].n)}${x.t?' · '+esc(E.DEPTS[x.t].kurz):''}${x.n>1?' ×'+x.n:''}</span>`).join('')+'</div>':'<p class="muted">Keine Maßnahmen.</p>'}<p class="small muted" style="margin-top:8px">Übrig gebliebenes Budget: ${S.budget} Punkte · Vertrauen: ${S.T} · Systemqualität: ${S.Q}</p></div>`;
-  h+=`<div class="card"><h2>Fragen für den Rückblick</h2><p>1. An welcher Stelle hat eine Maßnahme <b>nicht zur Ursache gepasst</b>? Woran hättet ihr es merken können?</p><p>2. Mitarbeitende: Wann habt ihr euch <b>gehört gefühlt</b>, wann überrollt?</p><p>3. Change-Team: Was habt ihr <b>durch Fragen erfahren</b>, was nur durch die App?</p><p>4. Welche Entscheidung zur <b>Live-Schaltung</b> würdet ihr heute anders treffen?</p><p>5. Was davon gilt für die Einführung <b>eures eigenen MVP</b>?</p></div>`;
+  h+=`<div class="card"><h2>${esc(t.users)} über ${esc(t.zeitraum)}</h2>${chart([{v:[0].concat(S.hist.map(q=>q.users)),off:0,c:'#1565c0'}],x.TOTAL,x.GOAL)}</div>`;
+  if(S.hist.some(q=>q.halt!=null))h+=`<div class="card"><h2>Eure Veränderungskurve</h2>${chart([{v:S.hist.map(q=>q.halt),off:1,c:'#03b5c9'}],5,0,'Durchschnittliche Haltung aller Rollen aus den '+esc(t.einheiten)+' je Runde (1 Ablehnung bis 5 Überzeugung).')}</div>`;
+  h+=`<div class="card"><h2>Auflösung: die verdeckten Hürden</h2><p class="small muted">Startwert → Endwert. Rot ab 65, gelb ab 40.</p><div style="overflow-x:auto"><table><tr><th>${esc(t.einheit)}</th>${E.BK.map(k=>`<th class="num">${E.BN[k]}</th>`).join('')}<th class="num">Dabei</th></tr>${x.OPS.map(id=>{const D=x.DEPTS[id],d=S.d[id];return `<tr><td>${D.icon} ${esc(D.kurz)}${S.f.overrun[id]?' <span class="tag bad">überrollt</span>':''}</td>${E.BK.map((k,i)=>`<td class="num"><span class="${lvlCls(D.b[i])}">${D.b[i]}</span> → <span class="${lvlCls(d.b[k])}">${d.b[k]}</span></td>`).join('')}<td class="num">${d.users}/${D.n}</td></tr>`;}).join('')}</table></div></div>`;
+  const used=Object.keys(S.used).map(k=>{const [a,tg]=k.split(':');return {a,t:tg,n:S.used[k]};}).filter(q=>x.A[q.a]&&['DEPT','LEAD'].indexOf(x.A[q.a].r)<0);
+  h+=`<div class="card"><h2>Maßnahmen-Protokoll: ${esc(t.team)}</h2>${used.length?'<div class="chips">'+used.map(q=>`<span class="flag y">${esc(x.A[q.a].n)}${q.t?' · '+esc(x.DEPTS[q.t].kurz):''}${q.n>1?' ×'+q.n:''}</span>`).join('')+'</div>':'<p class="muted">Keine Maßnahmen.</p>'}<p class="small muted" style="margin-top:8px">Übrig gebliebenes Budget: ${S.budget} Punkte · ${esc(t.T)}: ${S.T} · ${esc(t.Q)}: ${S.Q}</p></div>`;
+  if(x.STORY)h+=`<div class="card hl"><h2>Werkzeug für alle</h2><p>${esc(x.STORY.werkzeug)}</p></div>`;
+  h+=`<div class="card"><h2>Fragen für den Rückblick</h2>${x.RETRO.map((q,i)=>`<p>${i+1}. ${q}</p>`).join('')}</div>`;
   return h;
 }
 
 /* ------------------------------------------------------------ Ansichten */
 function top(sub){
   const c=conn==='on'?'<span class="pill on">verbunden</span>':conn==='off'?'<span class="pill off">Verbindung getrennt, verbinde neu …</span>':conn==='fail'?'<span class="pill off">keine Verbindung</span>':'<span class="pill off">verbinde …</span>';
-  return `<div class="top"><b>⚓ Operation Kurswechsel LIVE</b>${sub?`<span class="pill">${sub}</span>`:''}<span class="sp"></span>${mode==='home'?'':c}</div>`;
+  const x=S?X():null;
+  return `<div class="top"><b>${x?x.icon+' '+esc(x.titel):'🌱 Wandel-Simulation'} LIVE</b>${sub?`<span class="pill">${sub}</span>`:''}<span class="sp"></span>${mode==='home'||mode==='demo'?'':c}</div>`;
 }
 const FOOT='<footer>Die Lobby läuft ohne Anmeldung über einen öffentlichen Nachrichtendienst. Bitte nur Vornamen oder Spitznamen eingeben und keine vertraulichen Inhalte.</footer>';
+function scPicker(){
+  return '<div class="scs">'+E.scenarios().map(x=>`<button type="button" class="sc ${ui.sc===x.id?'sel':''}" data-a="pickSc" data-v="${x.id}" aria-pressed="${ui.sc===x.id}"><span class="i">${x.icon}</span><span class="f">${esc(x.feld)}</span><b>${esc(x.titel)}</b><p>${esc(x.teaser)}</p></button>`).join('')+'</div>';
+}
 function viewHome(){
-  const last=LS.get('opk_last_host');
-  return top()+`<div class="wrap narrow"><div class="card"><h1>Ein KI-CRM für 70 Menschen. Zwölf Wochen. 80 % Nutzung.</h1><p>Gemeinsame Change-Simulation für Live-Sessions. Jede Person übernimmt eine Rolle bei der Hafenstern Gebäudetechnik GmbH und erlebt die Einführung von innen: als Change-Team oder als Belegschaft mit eigenen Sorgen.</p></div>
+  const last=LS.get('opk_last_host'),x=E.scenario(ui.sc);
+  return top()+`<div class="wrap narrow"><div class="card"><h1>Wie bringt man Menschen dazu, eine Veränderung mitzutragen?</h1><p>Gemeinsame Simulation für Live-Sessions, Workshops und Storytelling. Jede Person übernimmt eine Rolle und erlebt eine Veränderung von innen: im Team, das sie einführt, oder bei den Menschen mit eigenen Sorgen. Ein 3D-Lagebild zeigt, wer schon über die Brücke gegangen ist.</p></div>
   <div class="card"><h2>Lobby beitreten</h2><p class="small muted">Gib den Code ein, den die Moderation zeigt.</p><div class="row"><input type="text" id="code" placeholder="z. B. KXQF0" maxlength="6" style="flex:1;text-transform:uppercase" autocomplete="off"><button class="btn" data-a="gojoin">Beitreten</button></div></div>
-  <div class="card"><h2>Lobby eröffnen (Moderation)</h2><p class="small muted">Du bekommst einen Link für die Teilnehmenden und steuerst die Runden. Diesen Bildschirm teilst du in der Live-Session.</p><div class="row"><button class="btn" data-a="gohost">Neue Lobby eröffnen</button>${last&&LS.get('opk_host_'+last)?`<button class="btn ghost" data-a="resume" data-v="${esc(last)}">Lobby ${esc(last)} fortsetzen</button>`:''}</div></div></div>`+FOOT;
+  <div class="card"><h2>Szenario wählen</h2>${scPicker()}</div>
+  <div class="card"><h2>Lobby eröffnen (Moderation)</h2><p class="small muted">Szenario: <b>${x.icon} ${esc(x.titel)}</b>. Du bekommst einen Link für die Teilnehmenden und steuerst die Runden. Diesen Bildschirm teilst du in der Live-Session.</p><div class="row"><button class="btn" data-a="gohost">Neue Lobby eröffnen</button>${last&&LS.get('opk_host_'+last)?`<button class="btn ghost" data-a="resume" data-v="${esc(last)}">Lobby ${esc(last)} fortsetzen</button>`:''}</div></div>
+  <div class="card"><h2>Erzählmodus (ohne Gruppe)</h2><p class="small muted">Die Geschichte läuft mit simulierten Rollen ab, Schritt für Schritt oder automatisch. Gut zum Vorstellen, für Präsentationen und zum Ausprobieren.</p><div class="row"><button class="btn ghost" data-a="godemo" data-v="klug">Der gute Weg</button><button class="btn ghost" data-a="godemo" data-v="druck">Der Weg mit Druck</button></div></div></div>`+FOOT;
 }
 function modNote(){
-  if(S.phase!=='play')return'';const m=E.MOD[S.round];if(!m)return'';
+  if(S.phase!=='play')return'';const m=X().MOD[S.round];if(!m)return'';
   return `<div class="card"><h3>Moderationshinweis</h3><p class="small">${esc(m[S.step]||'')}</p></div>`;
 }
 function hostControls(){
-  const n=S.order.length,sub=S.order.filter(pid=>S.choices[pid]&&S.choices[pid].done).length,rdy=S.order.filter(pid=>S.players[pid].ready).length;
+  const x=X(),n=S.order.length,sub=S.order.filter(pid=>S.choices[pid]&&S.choices[pid].done).length,rdy=S.order.filter(pid=>S.players[pid].ready).length;
   let b='';
-  if(S.phase==='lobby')b=`<button class="btn big" data-a="h_start" ${n<1?'disabled':''}>Rollen verteilen (${n} ${n===1?'Person':'Personen'})</button><p class="small muted">Sinnvoll ab 4, ideal mit 8 bis 24 Personen. Wer später kommt, erhält eine Mitarbeitenden-Rolle.</p>`;
-  else if(S.phase==='brief')b=`<button class="btn big" data-a="h_round">Woche 1 starten</button><p class="small muted">${rdy} von ${n} haben ihre Rolle gelesen.</p>`;
+  if(S.phase==='lobby')b=`<button class="btn big" data-a="h_start" ${n<1?'disabled':''}>Rollen verteilen (${n} ${n===1?'Person':'Personen'})</button><p class="small muted">Sinnvoll ab 4, ideal mit 8 bis 24 Personen. Wer später kommt, erhält eine Rolle in einer ${esc(x.TXT.einheit)}.</p>`;
+  else if(S.phase==='brief')b=`<button class="btn big" data-a="h_round">${esc(x.RN[1].w)} starten</button><p class="small muted">${rdy} von ${n} haben ihre Rolle gelesen.</p>`;
   else if(S.phase==='play'&&S.step==='lage')b=`<button class="btn big" data-a="h_aktion">Aktionsphase öffnen</button><p class="small muted">Vorher: Lage vorlesen und in den Rollen diskutieren lassen (5 bis 8 Minuten).</p>`;
   else if(S.phase==='play'&&S.step==='aktion')b=`<button class="btn big" data-a="h_resolve">Runde auswerten (${sub} von ${n} abgegeben)</button><p class="small muted">Wer nicht abgibt, unternimmt in dieser Runde nichts.</p>`;
-  else if(S.phase==='play'&&S.step==='ergebnis')b=S.round<E.ROUNDS?`<button class="btn big" data-a="h_round">Weiter zu ${E.RN[S.round+1].w}</button>`:`<button class="btn big" data-a="h_end">Zur Auflösung</button>`;
+  else if(S.phase==='play'&&S.step==='ergebnis')b=S.round<x.ROUNDS?`<button class="btn big" data-a="h_round">Weiter zu ${esc(x.RN[S.round+1].w)}</button>`:`<button class="btn big" data-a="h_end">Zur Auflösung</button>`;
   else if(S.phase==='end')b=`<button class="btn big ghost" data-a="h_again">${ui.confirm==='again'?'Wirklich? Erneut klicken':'Neue Partie mit denselben Personen'}</button>`;
   return `<div class="card hl"><h3>Steuerung</h3>${b}</div>`;
 }
 function hostPlayers(){
   const now=Date.now();
-  return `<div class="card"><h3>Teilnehmende (${S.order.length})</h3>${S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role),on=now-(seen[pid]||0)<50000;
+  return `<div class="card"><h3>Teilnehmende (${S.order.length})</h3>${S.order.map(pid=>{const p=S.players[pid],r=E.getRole(p.role,S),on=mode==='demo'||now-(seen[pid]||0)<50000;
     const st=S.phase==='brief'?(p.ready?'<span class="tag live">bereit</span>':'<span class="tag">liest</span>'):S.phase==='play'&&S.step==='aktion'?(S.choices[pid]&&S.choices[pid].done?'<span class="tag live">✓</span>':'<span class="tag">offen</span>'):S.phase==='lobby'?`<button class="btn sm ghost" data-a="h_kick" data-v="${pid}">entfernen</button>`:'';
     return `<div class="pl"><span class="dot ${on?'on':''}" title="${on?'online':'nicht erreichbar'}"></span><span><b>${esc(p.name)}</b>${r?'<br><span class="muted">'+r.icon+' '+esc(r.titel)+'</span>':''}</span>${st}</div>`;}).join('')||'<p class="muted small">Noch niemand da.</p>'}</div>`;
 }
 function hostSecret(){
-  if(S.phase==='lobby'||S.phase==='end')return'';
-  let h=`<div class="card"><h3>Verdeckte Sicht</h3><button class="btn sm ghost" data-a="h_reveal">${ui.reveal?'Verbergen':'Hürden anzeigen (nicht mitteilen)'}</button>`;
-  if(ui.reveal)h+=`<table style="margin-top:8px"><tr><th></th><th class="num">Wi</th><th class="num">Kö</th><th class="num">Wo</th><th class="num">Dü</th><th class="num">Ziel</th></tr>${E.OPS.map(id=>{const d=S.d[id];return `<tr><td>${esc(E.DEPTS[id].kurz)}</td>${E.BK.map(k=>`<td class="num ${lvlCls(d.b[k])}">${d.b[k]}</td>`).join('')}<td class="num">${E.target(S,id)}/${E.DEPTS[id].n}</td></tr>`;}).join('')}</table><p class="small muted">Wi Nicht-Wissen · Kö Nicht-Können · Wo Nicht-Wollen · Dü Nicht-Dürfen. „Ziel“: so viele würden Lotse nutzen, wenn die Abteilung live ist.</p>`;
+  if(S.phase==='lobby'||S.phase==='end')return'';const x=X();
+  let h=`<div class="card"><h3>Verdeckte Sicht</h3><button class="btn sm ghost" data-a="h_reveal">${ui.reveal?'Verbergen':'Hürden anzeigen (nicht mitteilen)'}</button><p class="small muted">Zeigt die Hürden auch im 3D-Lagebild. Vorsicht beim Teilen des Bildschirms.</p>`;
+  if(ui.reveal)h+=`<table style="margin-top:8px"><tr><th></th><th class="num">Wi</th><th class="num">Kö</th><th class="num">Wo</th><th class="num">Dü</th><th class="num">Ziel</th></tr>${x.OPS.map(id=>{const d=S.d[id];return `<tr><td>${esc(x.DEPTS[id].kurz)}</td>${E.BK.map(k=>`<td class="num ${lvlCls(d.b[k])}">${d.b[k]}</td>`).join('')}<td class="num">${E.target(S,id)}/${x.DEPTS[id].n}</td></tr>`;}).join('')}</table><p class="small muted">Wi Nicht-Wissen · Kö Nicht-Können · Wo Nicht-Wollen · Dü Nicht-Dürfen. „Ziel“: so viele würden mitmachen, wenn die ${esc(x.TXT.einheit)} ${esc(x.TXT.live)} ist.</p>`;
   return h+'</div>';
+}
+function stepBar(){
+  return `<div class="step">${S.step==='lage'?'1 · Lage <span>Vorlesen, dann in den Rollen diskutieren.</span>':S.step==='aktion'?'2 · Aktion <span>Alle entscheiden verdeckt auf ihrem Gerät.</span>':'3 · Ergebnis <span>Was haben die Entscheidungen bewirkt?</span>'}</div>`;
 }
 function viewHost(){
   if(conn==='fail')return top('Moderation')+`<div class="wrap narrow"><div class="card"><h2>Keine Verbindung</h2><p>${esc(connMsg)}</p></div></div>`;
   if(!S)return top('Moderation')+'<div class="wrap narrow"><div class="card"><p>Lobby wird eröffnet …</p></div></div>';
   let main='';
-  if(S.phase==='lobby')main=`<div class="card center"><h2>Jetzt beitreten</h2><p class="url">${esc(joinUrl())}</p><p class="muted small">oder auf der Startseite den Code eingeben:</p><div class="code">${esc(lobby)}</div><p><button class="btn ghost sm" data-a="copy">Link kopieren</button></p></div>`+scenario();
-  else if(S.phase==='brief')main=`<div class="step">Vorbereitung <span>Alle lesen jetzt ihre persönliche Rollenkarte auf dem eigenen Gerät.</span></div>`+scenario();
-  else if(S.phase==='play')main=timeline()+hud(true)+`<div class="step">${S.step==='lage'?'1 · Lage <span>Vorlesen, dann in den Rollen diskutieren.</span>':S.step==='aktion'?'2 · Aktion <span>Alle entscheiden verdeckt auf ihrem Gerät.</span>':'3 · Ergebnis <span>Was haben die Entscheidungen bewirkt?</span>'}</div>`+(S.step==='ergebnis'?resultCard():eventCard())+deptBars()+flags()+logCard(30);
-  else main=endCards(null);
-  const side=hostControls()+modNote()+hostPlayers()+hostSecret()+(S.phase!=='lobby'?`<div class="card"><h3>Lobby ${esc(lobby)}</h3><p class="url small">${esc(joinUrl())}</p><p><button class="btn sm ghost" data-a="copy">Link kopieren</button> <button class="btn sm warn" data-a="h_reset">${ui.confirm==='reset'?'Wirklich alles löschen?':'Lobby zurücksetzen'}</button></p></div>`:'');
+  if(S.phase==='lobby')main=`<div class="card center"><h2>Jetzt beitreten</h2><p class="url">${esc(joinUrl())}</p><p class="muted small">oder auf der Startseite den Code eingeben:</p><div class="code">${esc(lobby)}</div><p><button class="btn ghost sm" data-a="copy">Link kopieren</button></p></div>`+slot3d()+scenario();
+  else if(S.phase==='brief')main=`<div class="step">Vorbereitung <span>Alle lesen jetzt ihre persönliche Rollenkarte auf dem eigenen Gerät.</span></div>`+slot3d()+scenario();
+  else if(S.phase==='play')main=timeline()+hud(true)+stepBar()+slot3d()+(S.step==='ergebnis'?resultCard():eventCard())+deptBars()+flags()+logCard(30);
+  else main=slot3d()+endCards(null);
+  const side=hostControls()+modNote()+hostPlayers()+hostSecret()+`<div class="card"><h3>Lobby ${esc(lobby)}</h3><p class="url small">${esc(joinUrl())}</p><p><button class="btn sm ghost" data-a="copy">Link kopieren</button> <button class="btn sm ghost" data-a="copyStage">Link für Beamer (nur 3D)</button></p>${S.phase!=='lobby'?`<p><button class="btn sm warn" data-a="h_reset">${ui.confirm==='reset'?'Wirklich alles löschen?':'Lobby zurücksetzen'}</button></p>`:''}</div>`;
   return top('Moderation · Lobby '+esc(lobby))+`<div class="wrap"><div class="grid g2"><div>${main}</div><div class="aside">${side}</div></div></div>`+FOOT;
+}
+function viewStage(){
+  if(conn==='fail')return top('Bühne')+`<div class="wrap narrow"><div class="card"><h2>Keine Verbindung</h2><p>${esc(connMsg)}</p></div></div>`;
+  if(!S)return top('Bühne · Lobby '+esc(lobby))+'<div class="wrap narrow"><div class="card"><p>Warte auf die Lobby …</p></div></div>';
+  const x=X(),u=E.total(S),pc=Math.round(x.GOAL/x.TOTAL*100);
+  const info=S.phase==='play'?`${esc(x.RN[S.round].w)} · ${S.step==='lage'?'Lage':S.step==='aktion'?'Aktion':'Ergebnis'}${S.ev?' · '+esc(S.ev.titel):''}`:S.phase==='end'?esc(E.outcome(S).titel):'Lobby '+esc(lobby);
+  return `<div style="position:relative">${`<div class="stagehud"><b>${x.icon} ${esc(x.titel)}</b><span>${info}</span><span class="g"><span class="small">${u} von ${x.TOTAL} ${esc(x.TXT.usersShort)} · Ziel ${x.GOAL}</span><span class="gauge ${u>=x.GOAL?'ok':''}" style="display:block"><i style="width:${u/x.TOTAL*100}%"></i><u style="left:${pc}%"></u></span></span><span class="small">${esc(x.TXT.T)} ${S.T}</span></div>`}${slot3d('big')}</div>`;
+}
+function viewDemo(){
+  if(!S)return top('Erzählmodus')+'<div class="wrap narrow"><div class="card"><p>Lade …</p></div></div>';
+  const x=X();
+  const nextLbl=S.phase==='brief'?esc(x.RN[1].w)+' starten':S.phase==='play'&&S.step==='lage'?'Entscheidungen treffen lassen':S.phase==='play'&&S.step==='aktion'?'Runde auswerten':S.phase==='play'&&S.round<x.ROUNDS?'Weiter zu '+esc(x.RN[S.round+1].w):S.phase==='play'?'Zur Auflösung':'';
+  const ctrl=`<div class="card hl"><h3>Erzählmodus · ${ui.policy==='druck'?'der Weg mit Druck':'der gute Weg'}</h3><p class="small muted">Simulierte Rollen entscheiden. Der Bot sieht die verdeckten Hürden: Er zeigt, was möglich ist, nicht wie Menschen spielen.</p><div class="demo">${S.phase!=='end'?`<button class="btn" data-a="d_next">${nextLbl}</button><button class="btn ghost" data-a="d_auto" aria-pressed="${ui.auto}">${ui.auto?'Automatik anhalten':'Automatisch abspielen'}</button>`:''}<button class="btn ghost" data-a="d_restart">Neu starten</button><button class="btn ghost" data-a="h_reveal">${ui.reveal?'Hürden verbergen':'Hürden zeigen'}</button></div><p class="small" style="margin-top:8px"><a href="?">Zur Startseite</a></p></div>`;
+  let main='';
+  if(S.phase==='brief')main=slot3d()+scenario();
+  else if(S.phase==='play')main=timeline()+hud(true)+stepBar()+slot3d()+(S.step==='ergebnis'?resultCard():eventCard())+deptBars()+flags();
+  else main=slot3d()+endCards(null);
+  return top('Erzählmodus')+`<div class="wrap"><div class="grid g2"><div>${main}</div><div class="aside">${ctrl}${S.phase==='play'&&S.step!=='lage'?insights():''}${modNote()}${hostPlayers()}</div></div></div>`;
 }
 function viewPlayer(){
   if(conn==='fail')return top()+`<div class="wrap narrow"><div class="card"><h2>Keine Verbindung</h2><p>${esc(connMsg)}</p></div></div>`;
@@ -345,36 +458,43 @@ function viewPlayer(){
   if(!joined){
     if(me&&me.name&&(!S||S.phase!=='end'))return top('Lobby '+esc(lobby))+'<div class="wrap narrow"><div class="card"><p>Trete der Lobby bei … Falls nichts passiert: Hat die Moderation die Lobby geöffnet?</p></div></div>';
     if(S&&S.phase==='end')return top('Lobby '+esc(lobby))+`<div class="wrap narrow"><div class="card"><p>Diese Partie ist bereits beendet.</p></div>${endCards(null)}</div>`;
-    return top('Lobby '+esc(lobby))+`<div class="wrap narrow"><div class="card"><h1>Willkommen an Bord</h1><p>Du nimmst gleich an einer gemeinsamen Change-Simulation teil und bekommst eine eigene Rolle.</p><p class="small muted">Wie sollen dich die anderen nennen? Vorname oder Spitzname genügt.</p><div class="row"><input type="text" id="nm" maxlength="24" placeholder="Dein Name" style="flex:1" autocomplete="off"><button class="btn" data-a="join">Beitreten</button></div>${!S?'<p class="small muted">Warte auf die Lobby … Falls nichts passiert: Hat die Moderation die Lobby geöffnet?</p>':''}</div></div>`+FOOT;
+    return top('Lobby '+esc(lobby))+`<div class="wrap narrow"><div class="card"><h1>Willkommen an Bord</h1><p>Du nimmst gleich an einer gemeinsamen Simulation teil und bekommst eine eigene Rolle.</p><p class="small muted">Wie sollen dich die anderen nennen? Vorname oder Spitzname genügt.</p><div class="row"><input type="text" id="nm" maxlength="24" placeholder="Dein Name" style="flex:1" autocomplete="off"><button class="btn" data-a="join">Beitreten</button></div>${!S?'<p class="small muted">Warte auf die Lobby … Falls nichts passiert: Hat die Moderation die Lobby geöffnet?</p>':''}</div></div>`+FOOT;
   }
-  const p=S.players[me.pid],r=E.getRole(p.role);
+  const p=S.players[me.pid],r=E.getRole(p.role,S);
   const sub=esc(p.name)+(r?' · '+esc(r.titel):'');
+  const opt3d=`<details ${ui.show3d?'open':''} data-d="w3d"><summary>3D-Lagebild ${ui.show3d?'':'anzeigen'}</summary>${ui.show3d?slot3d():''}</details>`;
   if(S.phase==='lobby')return top(sub)+`<div class="wrap narrow"><div class="card center"><h1>Du bist drin, ${esc(p.name)}.</h1><p>Sobald alle da sind, verteilt die Moderation die Rollen.</p><p class="muted">${S.order.length} ${S.order.length===1?'Person':'Personen'} in der Lobby</p><div class="chips" style="justify-content:center">${S.order.map(pid=>`<span class="flag y">${esc(S.players[pid].name)}</span>`).join('')}</div></div>${scenario()}</div>`+FOOT;
   if(S.phase==='brief')return top(sub)+`<div class="wrap narrow">${roleCard(p,true)}<div class="card center">${p.ready?'<p class="lo">✓ Bereit. Gleich geht es los.</p>':'<button class="btn big" data-a="ready">Rolle gelesen, ich bin bereit</button>'}</div>${scenario()}${cast()}</div>`+FOOT;
-  if(S.phase==='end')return top(sub)+`<div class="wrap narrow">${endCards(me.pid)}${roleCard(p,true)}</div>`+FOOT;
+  if(S.phase==='end')return top(sub)+`<div class="wrap narrow">${endCards(me.pid)}${opt3d}${roleCard(p,true)}</div>`+FOOT;
   const isCT=r.team==='change';
   let h=top(sub)+'<div class="wrap narrow">'+timeline()+hud(isCT);
   if(S.step==='lage')h+=`<div class="step">1 · Lage <span>Hört zu und sprecht miteinander, jede Person in ihrer Rolle.</span></div>`+eventCard()+briefCard(me.pid);
   else if(S.step==='aktion')h+=`<div class="step">2 · Aktion <span>Entscheide jetzt verdeckt.</span></div>`+actionPanel(me.pid)+briefCard(me.pid);
   else h+=`<div class="step">3 · Ergebnis <span>Das haben eure Entscheidungen bewirkt.</span></div>`+resultCard()+briefCard(me.pid);
   if(isCT)h+=insights();
-  h+=deptBars()+flags();
+  h+=opt3d+deptBars()+flags();
   h+=`<details ${ui.open.role?'open':''} data-d="role"><summary>Meine Rollenkarte</summary>${roleCard(p,true)}</details>`+cast()+logCard(25);
   return h+'</div>'+FOOT;
 }
-function render(){
+function render(force){
   if(S){const k=S.round+'|'+S.step+'|'+S.phase;if(k!==ui.key){ui.key=k;ui.picks=[];ui.live=[];ui.err='';ui.confirm='';}}
-  const html=mode==='home'?viewHome():mode==='host'?viewHost():viewPlayer();
-  if(html===lastHtml)return;lastHtml=html;
-  const a=document.activeElement,foc=a&&a.id,keep=Array.from(document.querySelectorAll('input[id]')).map(i=>[i.id,i.value]);
-  document.getElementById('app').innerHTML=html;
-  keep.forEach(k=>{const el=document.getElementById(k[0]);if(el)el.value=k[1];});
-  if(foc){const el=document.getElementById(foc);if(el)el.focus();}
+  const html=mode==='home'?viewHome():mode==='host'?viewHost():mode==='stage'?viewStage():mode==='demo'?viewDemo():viewPlayer();
+  if(html!==lastHtml||force){
+    lastHtml=html;
+    if(W3.box&&W3.box.parentNode)W3.box.parentNode.removeChild(W3.box);
+    const a=document.activeElement,foc=a&&a.id,keep=Array.from(document.querySelectorAll('input[id]')).map(i=>[i.id,i.value]);
+    document.getElementById('app').innerHTML=html;
+    keep.forEach(k=>{const el=document.getElementById(k[0]);if(el)el.value=k[1];});
+    if(foc){const el=document.getElementById(foc);if(el)el.focus();}
+  }
+  if(S&&ui.show3d)mount3d();else if(W3.inst)W3.inst.pause(true);
 }
 
 /* ------------------------------------------------------------ Bedienung */
 const H={
-  gohost(){location.search='?host=1';},
+  pickSc(v){ui.sc=v;LS.set('opk_sc',v);},
+  gohost(){location.search='?host=1&sc='+encodeURIComponent(ui.sc);},
+  godemo(v){location.search='?demo='+encodeURIComponent(ui.sc)+'&weg='+v;},
   resume(v){location.search='?host=1&lobby='+v;},
   gojoin(){const v=(document.getElementById('code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length>=5)location.search='?lobby='+v;},
   join(){const v=(document.getElementById('nm').value||'').trim().slice(0,24);if(!v)return;me.name=v;LS.set('opk_me_'+lobby,me);sendJoin();render();},
@@ -384,29 +504,34 @@ const H={
   tgt(v){const [a,t]=v.split('|');const x=ui.picks.find(x=>x.a===a);if(x)x.t=t;ui.err='';},
   live(id){const i=ui.live.indexOf(id);if(i>=0)ui.live.splice(i,1);else ui.live.push(id);},
   halt(v){ui.haltung=+v;ui.err='';},
-  send(){const p=S.players[me.pid],r=E.getRole(p.role);
-    if(ui.picks.some(x=>E.A[x.a].tg&&!x.t)){ui.err='Bitte wähle für die Maßnahme noch eine Abteilung.';return;}
+  send(){const p=S.players[me.pid],r=E.getRole(p.role,S),A=X().A;
+    if(ui.picks.some(x=>A[x.a].tg&&!x.t)){ui.err='Bitte wähle für die Maßnahme noch eine '+X().TXT.einheit+'.';return;}
     if(r.team==='dept'&&!ui.picks.length){ui.err='Bitte wähle ein Verhalten.';return;}
     if(r.team==='dept'&&!ui.haltung){ui.err='Bitte gib noch deine Haltung an (1 bis 5).';return;}
     pub('act/'+me.pid,{t:'choice',c:{picks:ui.picks,haltung:ui.haltung,live:ui.live}});ui.err='';},
   copy(){if(navigator.clipboard)navigator.clipboard.writeText(joinUrl());},
+  copyStage(){if(navigator.clipboard)navigator.clipboard.writeText(stageUrl());},
   h_start(){E.startGame(S);push();},
   h_round(){E.startRound(S);push();},
   h_aktion(){S.step='aktion';push();},
   h_resolve(){E.resolveRound(S);push();},
   h_end(){S.phase='end';push();},
-  h_reveal(){ui.reveal=!ui.reveal;},
+  h_reveal(){ui.reveal=!ui.reveal;if(W3.inst&&S)W3.inst.update(S,X(),{reveal:ui.reveal});},
   h_kick(pid){E.removePlayer(S,pid);S.kick=(S.kick||[]).concat(pid);push();},
-  h_reset(){if(ui.confirm!=='reset'){ui.confirm='reset';return;}S=E.newGame(lobby);ui.confirm='';push();},
-  h_again(){if(ui.confirm!=='again'){ui.confirm='again';return;}const old=S;S=E.newGame(lobby);old.order.forEach(pid=>E.addPlayer(S,pid,old.players[pid].name));ui.confirm='';push();}
+  h_reset(){if(ui.confirm!=='reset'){ui.confirm='reset';return;}S=E.newGame(lobby,S.sc);ui.confirm='';push();},
+  h_again(){if(ui.confirm!=='again'){ui.confirm='again';return;}const old=S;S=E.newGame(lobby,old.sc);old.order.forEach(pid=>E.addPlayer(S,pid,old.players[pid].name));ui.confirm='';push();},
+  d_next(){demoStep();},
+  d_auto(){demoAuto(!ui.auto);},
+  d_restart(){demoAuto(false);demoStart();}
 };
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;if(a==='tgt'||a==='live'||a==='halt')e.stopPropagation();if(H[a]){H[a](el.dataset.v);render();}});
-document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.d)ui.open[d.dataset.d]=d.open;},true);
+document.addEventListener('click',e=>{if(e.target.closest('.w3d'))return;const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;if(a==='tgt'||a==='live'||a==='halt')e.stopPropagation();if(H[a]){H[a](el.dataset.v);render();}});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.d)return;if(d.dataset.d==='w3d'){if(ui.show3d!==d.open){ui.show3d=d.open;LS.set('opk_3d',d.open);render();}return;}ui.open[d.dataset.d]=d.open;},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nm'){H.join();render();}if(e.target.id==='code')H.gojoin();});
 
-if(typeof mqtt==='undefined'){document.getElementById('app').innerHTML='<div class="wrap"><div class="card"><h2>Datei fehlt</h2><p>mqtt.min.js wurde nicht geladen. Bitte alle Dateien gemeinsam hochladen.</p></div></div>';}
-else{render();if(mode==='host')hostStart();if(mode==='player')playerStart();}
-window.__opk={get S(){return S;},ui};
+if(mode==='demo'){demoStart();}
+else if(typeof mqtt==='undefined'&&mode!=='home'){document.getElementById('app').innerHTML='<div class="wrap"><div class="card"><h2>Datei fehlt</h2><p>mqtt.min.js wurde nicht geladen. Bitte alle Dateien gemeinsam hochladen.</p></div></div>';}
+else{render();if(mode==='host')hostStart();if(mode==='player')playerStart(false);if(mode==='stage')playerStart(true);}
+window.__opk={get S(){return S;},ui,W3,demoStep};
 })();
 </script>
 </body>
