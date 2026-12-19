@@ -262,6 +262,18 @@
       'Was hat die <b>Ehrlichkeit über Korbi</b> (offline, Strom, Fehler) bewirkt?',
       'Welche <b>eine Regel</b> würdet ihr in die KI-Richtlinie eures eigenen Vereins schreiben?'
     ],
-    WORLD: { theme: 'tafel', hub: 'halle', palette: { sky: '#f2c48d', water: '#3b6e8f', land: '#9bb069', accent: '#e8833a', hub: '#fff1d6' } }
+    WORLD: {
+      // Vereinsgelände der Tafel in einem Gewerbehof
+      umgebung: 'stadt', palette: { sky: '#bcd6ea', land: '#93ad6e', boden: '#9a968c', pflaster: '#cbc5b8', accent: '#e8833a' },
+      mitte: { name: 'Vereinsbüro · Korbi', kleid: '#3a5b8c', wand: '#efe6d4' },
+      orte: {
+        FA: { typ: 'halle', breite: 9, wand: '#d9d4c8', kleid: '#3d6fa8', props: ['vans'] },
+        SO: { typ: 'halle', wand: '#cfd3d6', kleid: '#3f8a4b', props: ['paletten'], ware: ['#7fae4a', '#e0862e', '#c9a06a', '#d94f3a'] },
+        AG: { typ: 'pavillon', wand: '#c9503f', kleid: '#a8423a', props: ['tische'], ware: ['#7fae4a', '#e0862e', '#d94f3a'] },
+        KB: { typ: 'buero', etagen: 1, breite: 7, wand: '#e6e2da', kleid: '#7a5aa6', props: ['schreibtische'] },
+        SP: { typ: 'buero', etagen: 2, breite: 7, wand: '#e9e4d8', kleid: '#b5548a' },
+        JU: { typ: 'pavillon', breite: 7, wand: '#4f9bd8', kleid: '#35a3c4', props: ['tische'] }
+      }
+    }
   };
 });

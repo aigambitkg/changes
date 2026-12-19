@@ -49,7 +49,7 @@ Die Heldin ist nie die KI, sondern immer die Person, die mit ihr etwas Gutes err
 | `hooks` | Feinheiten der Mechanik: Unterstützungskapazität (`cap`), Formalien (`afterActions`), Wirkung von Druck (`targetMod`) usw. |
 | `TXT` | Alle Wörter, die in der Oberfläche vorkommen (Produktname, „Gruppe“ oder „Abteilung“, „gestartet“ oder „live“ …). |
 | `FLAGS` | Welche Rahmenbedingungen in der Karte „Rahmen und Regeln“ angezeigt werden. |
-| `WORLD` | 3D-Welt: `hub` (`leuchtturm`, `halle`, `baum`), `theme` (`hafen`, `tafel`, `hitze`) und `palette` (Himmel, Wasser, Land, Akzent). |
+| `WORLD` | 3D-Ort: `palette` (Himmel, Land, Boden, Akzent), `mitte` (Name und Kleidung des Projektbüros) und `orte` je Gruppe: `typ` (`buero`, `halle`, `laden`, `pavillon`, `haeuser`, `rathaus`, `sport`), `kleid` (Farbe der Arbeitskleidung), `props` (`vans`, `autos`, `paletten`, `tische`, `schreibtische`). |
 
 Hilfsfunktionen für `fx` kommen aus der Engine: `adj(S, gruppen, hürde, wert)` verändert Hürden, `T(S, wert)` das Vertrauen, `Qd(S, wert)` die Qualität, `insight(S, gruppe, voll)` erzeugt eine Erkenntnis.
 

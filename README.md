@@ -31,14 +31,15 @@ Dauer: etwa 60 bis 90 Minuten. Sinnvoll ab 4 Personen, ideal mit 8 bis 24, techn
 
 ## Das 3D-Lagebild
 
-- Jede Gruppe ist eine Insel, in der Mitte steht das Neue (Leuchtturm, Halle oder Baum, je nach Szenario).
-- Figuren, die mitmachen, gehen über die Brücke zur Mitte und leuchten.
-- Nebel zeigt spürbaren Widerstand. Konkrete Hürden erscheinen erst, wenn das Team sie herausgefunden hat: Geröll für Nicht-Können, Dornen für Nicht-Wollen, eine Schranke für Nicht-Dürfen. In der verdeckten Sicht der Moderation und in der Auflösung ist alles sichtbar.
-- Der Himmel zeigt das Vertrauen (Sturm bis Sonne), das Licht der Mitte die Qualität.
-- Eine Brücke in Rot heißt: Die Gruppe wurde überrollt.
-- Inseln antippen zeigt Details, Pfeiltasten wechseln zwischen Inseln.
+- Ein zusammenhängender, realer Ort je Szenario: das Firmengelände, das Vereinsgelände der Tafel, die Stadtmitte von Lindenau. Jede Gruppe hat dort ihr Gebäude, in der Mitte steht das Projektbüro mit dem Team.
+- Die Menschen bleiben an ihrem Arbeitsplatz. Wer mit dem Neuen arbeitet, hält ein leuchtendes Gerät in der Hand.
+- Was bremst, steht in Sprechblasen: „Warum?“ (Nicht-Wissen), „Wie?“ (Nicht-Können), „Will nicht“ (Nicht-Wollen), „Darf nicht“ (Nicht-Dürfen). Solange das Team die Ursache nicht herausgefunden hat, steht dort nur „…“. In der verdeckten Sicht der Moderation und in der Auflösung ist alles sichtbar.
+- Nach jeder Runde läuft ab, was passiert ist: Die handelnde Person geht zur Gruppe, darüber stehen Maßnahme, Name und Rolle. Maßnahmen für alle zeigt ein Ring über das ganze Gelände.
+- Eine leuchtende Leitung zur Mitte heißt: Die Gruppe ist gestartet. Rot und flackernd heißt: überrollt. Die Ampel am Projektbüro zeigt die Qualität.
+- Auf dem eigenen Gerät ist die eigene Figur mit „Du“ und dem Rollennamen markiert.
+- Gebäude antippen zeigt Details, typische Sätze und wer dort arbeitet. Pfeiltasten wechseln zwischen den Gruppen.
 
-Alles ist prozedural erzeugt, es gibt keine Modelle oder Texturen. Babylon.js wird beim ersten Öffnen von jsDelivr geladen (Ersatz: cdn.babylonjs.com). Ohne WebGL oder ohne Internet läuft das Spiel normal weiter, nur ohne 3D. Auf Handys ist das Lagebild aufklappbar und läuft in geringerer Auflösung. Qualität erzwingen: `&q=hoch`, `&q=mittel` oder `&q=niedrig`.
+Alles ist prozedural erzeugt, es gibt keine Modelle oder Bilddateien. Gebäude, Kleidung und Requisiten je Gruppe stehen im Szenario unter `WORLD.orte`. Babylon.js wird beim ersten Öffnen von jsDelivr geladen (Ersatz: cdn.babylonjs.com). Ohne WebGL oder ohne Internet läuft das Spiel normal weiter, nur ohne 3D. Auf Handys ist das Lagebild aufklappbar und läuft in geringerer Auflösung. Qualität erzwingen: `&q=hoch`, `&q=mittel` oder `&q=niedrig`.
 
 ## Gut zu wissen
 

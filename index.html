@@ -116,6 +116,15 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:10px 16px 2
 .w3d-legend{position:absolute;left:10px;bottom:52px;width:min(320px,calc(100% - 20px));background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:.8rem;box-shadow:0 6px 22px rgba(0,0,0,.2)}
 .w3d-legend ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:3px}.w3d-legend .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-2px}
 .sw.fog{background:#cfd6e2}.sw.rock{background:#8f8778}.sw.thorn{background:#7a1f2b}.sw.gate{background:repeating-linear-gradient(90deg,#d63a2f 0 4px,#fff 4px 8px)}.sw.br{background:#a77a51}.sw.on{background:var(--gold);box-shadow:0 0 6px var(--gold)}.sw.sky{background:linear-gradient(90deg,#7d8894,#9fc4e8)}.sw.hub{background:#ffd76a}
+.w3d-tag.hub span{font-weight:600}
+.w3d-me{position:absolute;left:0;top:0;background:#fff;color:var(--navy);font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3);border:2px solid var(--gold)}
+.w3d-cap{position:absolute;left:0;top:0;max-width:300px;background:#fff;color:var(--navy);border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.25;box-shadow:0 6px 22px rgba(0,0,0,.28);border-left:5px solid var(--ok);display:flex;flex-direction:column;gap:2px;z-index:3}
+.w3d-cap.bad{border-left-color:var(--bad)}.w3d-cap span{font-size:.74rem;color:var(--muted)}
+.w3d-feed{position:absolute;left:10px;bottom:10px;max-width:min(360px,calc(100% - 20px));display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.w3d-feed div{background:rgba(11,37,69,.82);color:#fff;border-radius:9px;padding:5px 10px;font-size:.78rem;backdrop-filter:blur(4px)}.w3d-feed div.bad{background:rgba(160,40,40,.88)}.w3d-feed i{opacity:.8;font-style:normal}
+.w3d-card .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.w3d-card .q{font-style:italic;margin:6px 0 0;color:#33455c}.w3d-card .ppl{list-style:none;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #e3eaf2;display:grid;gap:2px}.w3d-card .ppl span{color:var(--muted);font-size:.76rem}
+.w3d-card .rows .r{grid-template-columns:118px 1fr 48px}
+.w3d-legend{bottom:auto;top:10px;left:auto;right:10px}
 .stagehud{position:absolute;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;padding:10px 14px;background:linear-gradient(180deg,rgba(11,37,69,.75),rgba(11,37,69,0));color:#fff;pointer-events:none;z-index:2;flex-wrap:wrap}
 .stagehud b{font-size:1.05rem}.stagehud .g{flex:1;min-width:160px;max-width:420px}.stagehud .gauge{background:rgba(255,255,255,.25)}
 .demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -242,11 +251,11 @@ function mount3d(){
   if(W3.box.parentNode!==slot)slot.appendChild(W3.box);
   if(W3.state==='off'){
     if(!window.World3D||!World3D.supported()){W3.state='fail';W3.err='Dieses Gerät oder dieser Browser kann kein 3D (WebGL) darstellen. Das Spiel funktioniert trotzdem.';}
-    else{W3.state='load';World3D.load().then(()=>{try{W3.inst=World3D.create(W3.box,{quality:mode==='player'?'mittel':(P.get('q')||undefined)});W3.state='on';W3.inst.update(S,X(),{reveal:ui.reveal,initial:true});}catch(e){console.error(e);W3.state='fail';W3.err='Das 3D-Lagebild konnte nicht gestartet werden.';}render(true);}).catch(()=>{W3.state='fail';W3.err='Babylon.js konnte nicht geladen werden (Internet oder Firewall?). Das Spiel funktioniert trotzdem.';render(true);});}
+    else{W3.state='load';World3D.load().then(()=>{try{W3.inst=World3D.create(W3.box,{quality:mode==='player'?'mittel':(P.get('q')||undefined)});W3.state='on';W3.inst.update(S,X(),{me:me&&me.pid,reveal:ui.reveal,initial:true});}catch(e){console.error(e);W3.state='fail';W3.err='Das 3D-Lagebild konnte nicht gestartet werden.';}render(true);}).catch(()=>{W3.state='fail';W3.err='Babylon.js konnte nicht geladen werden (Internet oder Firewall?). Das Spiel funktioniert trotzdem.';render(true);});}
   }
   let msg=slot.querySelector('.msg');
   if(W3.state!=='on'){if(!msg){msg=document.createElement('div');msg.className='msg';slot.appendChild(msg);}msg.textContent=W3.state==='load'?'3D-Lagebild wird geladen …':W3.err;}
-  else{if(msg)msg.remove();W3.inst.pause(false);W3.inst.resize();if(S)W3.inst.update(S,X(),{reveal:ui.reveal});}
+  else{if(msg)msg.remove();W3.inst.pause(false);W3.inst.resize();if(S)W3.inst.update(S,X(),{me:me&&me.pid,reveal:ui.reveal});}
 }
 
 /* ------------------------------------------------------------ Bausteine */
@@ -439,7 +448,7 @@ function viewStage(){
   if(!S)return top('Bühne · Lobby '+esc(lobby))+'<div class="wrap narrow"><div class="card"><p>Warte auf die Lobby …</p></div></div>';
   const x=X(),u=E.total(S),pc=Math.round(x.GOAL/x.TOTAL*100);
   const info=S.phase==='play'?`${esc(x.RN[S.round].w)} · ${S.step==='lage'?'Lage':S.step==='aktion'?'Aktion':'Ergebnis'}${S.ev?' · '+esc(S.ev.titel):''}`:S.phase==='end'?esc(E.outcome(S).titel):'Lobby '+esc(lobby);
-  return `<div style="position:relative">${`<div class="stagehud"><b>${x.icon} ${esc(x.titel)}</b><span>${info}</span><span class="g"><span class="small">${u} von ${x.TOTAL} ${esc(x.TXT.usersShort)} · Ziel ${x.GOAL}</span><span class="gauge ${u>=x.GOAL?'ok':''}" style="display:block"><i style="width:${u/x.TOTAL*100}%"></i><u style="left:${pc}%"></u></span></span><span class="small">${esc(x.TXT.T)} ${S.T}</span></div>`}${slot3d('big')}</div>`;
+  return `<div style="position:relative">${`<div class="stagehud"><b>${x.icon} ${esc(x.titel)}</b><span>${info}</span><span class="g"><span class="small">${u} von ${x.TOTAL} ${esc(x.TXT.usersShort)} · Ziel ${x.GOAL}</span><span class="gauge ${u>=x.GOAL?'ok':''}" style="display:block"><i style="width:${u/x.TOTAL*100}%"></i><u style="left:${pc}%"></u></span></span><span class="small">${esc(x.TXT.T)} ${S.T} · ${esc(x.TXT.Q)} ${S.Q}</span></div>`}${slot3d('big')}</div>`;
 }
 function viewDemo(){
   if(!S)return top('Erzählmodus')+'<div class="wrap narrow"><div class="card"><p>Lade …</p></div></div>';
@@ -516,7 +525,7 @@ const H={
   h_aktion(){S.step='aktion';push();},
   h_resolve(){E.resolveRound(S);push();},
   h_end(){S.phase='end';push();},
-  h_reveal(){ui.reveal=!ui.reveal;if(W3.inst&&S)W3.inst.update(S,X(),{reveal:ui.reveal});},
+  h_reveal(){ui.reveal=!ui.reveal;if(W3.inst&&S)W3.inst.update(S,X(),{me:me&&me.pid,reveal:ui.reveal});},
   h_kick(pid){E.removePlayer(S,pid);S.kick=(S.kick||[]).concat(pid);push();},
   h_reset(){if(ui.confirm!=='reset'){ui.confirm='reset';return;}S=E.newGame(lobby,S.sc);ui.confirm='';push();},
   h_again(){if(ui.confirm!=='again'){ui.confirm='again';return;}const old=S;S=E.newGame(lobby,old.sc);old.order.forEach(pid=>E.addPlayer(S,pid,old.players[pid].name));ui.confirm='';push();},

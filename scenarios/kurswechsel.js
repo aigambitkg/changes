@@ -319,6 +319,18 @@
       'Welche Entscheidung zur <b>Live-Schaltung</b> würdet ihr heute anders treffen?',
       'Was davon gilt für die Einführung <b>eures eigenen MVP</b>?'
     ],
-    WORLD: { theme: 'hafen', hub: 'leuchtturm', palette: { sky: '#9fc4e8', water: '#1d5b8f', land: '#c9b98f', accent: '#f5a623', hub: '#ffffff' } }
+    WORLD: {
+      // Firmengelände der Hafenstern Gebäudetechnik GmbH im Gewerbegebiet
+      umgebung: 'gewerbe', palette: { sky: '#a9cdee', land: '#8fae6b', boden: '#8f969d', pflaster: '#c3c7cc', accent: '#f5a623' },
+      mitte: { name: 'Projektbüro Lotse', kleid: '#2b3a55' },
+      orte: {
+        AD: { typ: 'buero', etagen: 2, wand: '#dfe6ee', kleid: '#2f4a7a', props: ['autos'] },
+        ID: { typ: 'buero', etagen: 3, wand: '#e6e2da', kleid: '#5f7fa3', props: ['schreibtische'] },
+        KS: { typ: 'buero', etagen: 2, wand: '#dde7e4', kleid: '#3f8f8a', props: ['schreibtische'] },
+        MK: { typ: 'buero', etagen: 1, breite: 7, wand: '#f0e6d8', kleid: '#b5548a' },
+        PT: { typ: 'halle', kleid: '#e8792b', props: ['vans', 'paletten'], ware: ['#9aa3ad', '#c9a06a', '#7d8892'] },
+        BV: { typ: 'buero', etagen: 2, breite: 8, wand: '#e3dccf', kleid: '#6b7280', props: ['schreibtische'] }
+      }
+    }
   };
 });

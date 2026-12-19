@@ -262,6 +262,18 @@
       'Welche Rolle spielte die <b>menschliche Prüfung</b> der KI-Auskünfte?',
       'Wer müsste in <b>eurer eigenen Stadt</b> an diesem Tisch sitzen?'
     ],
-    WORLD: { theme: 'hitze', hub: 'baum', palette: { sky: '#ffd59e', water: '#2e7d9a', land: '#b5a46b', accent: '#ff7a45', hub: '#5fb36a' } }
+    WORLD: {
+      // Stadtmitte von Lindenau
+      umgebung: 'stadt', palette: { sky: '#b9d9f0', land: '#9ab873', boden: '#a39d90', pflaster: '#d2cab9', accent: '#ff7a45' },
+      mitte: { name: 'VHS · Sommerwache', kleid: '#3a5b8c', wand: '#efe6d4' },
+      orte: {
+        NH: { typ: 'haeuser', kleid: '#a86f4d' },
+        PF: { typ: 'laden', wand: '#eef3f5', markise: '#3d8fd1', kleid: '#e9eef2', props: ['autos'], fahrzeug: '#f4f4f1' },
+        TR: { typ: 'pavillon', wand: '#c96a3a', kleid: '#8a6f9c', props: ['tische'], ware: ['#f4f4f1'] },
+        RH: { typ: 'rathaus', kleid: '#5a6470', props: ['vans'], fahrzeug: '#f08a24' },
+        AP: { typ: 'laden', kreuz: 1, markise: '#19a34a', kleid: '#f2f4f5' },
+        JV: { typ: 'sport', boden: '#b9c7a5', kleid: '#d23f3f' }
+      }
+    }
   };
 });
